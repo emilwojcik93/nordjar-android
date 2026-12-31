@@ -11,3 +11,4 @@ __pycache__/
 *.log
 local.env
 *.idsig
+openspec/

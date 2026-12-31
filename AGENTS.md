@@ -11,7 +11,7 @@ NordJar for Android: Nightjar (GPL-3.0) with hooks and overlay. The screen of a 
 - `brand/`: our pictures. `ci/apply.sh` finds each picture of Nightjar by its name and replaces it. It also puts our addresses in place of the source page and the issues page of Nightjar, and the name of this app in each place that reads the model of the phone. A file that needs the model is in its list `harmless`.
 - `tests/`: PC tests and their stubs. `app.sh` runs the unit tests inside the app.
 - `ci/`: tools, the source of Nightjar, `apply.sh`, `compile.sh`, `history.sh`, `update.sh`, `nightjar.version`, the certificate of the releases.
-- `docs/`: protocol and test results. `openspec/specs/`: requirements.
+- `docs/`: protocol and test results.
 
 ## Commands
 
