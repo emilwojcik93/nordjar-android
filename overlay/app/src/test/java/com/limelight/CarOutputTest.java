@@ -10,6 +10,7 @@ import android.view.Display;
 
 import com.limelight.nvstream.jni.MoonBridge;
 import com.limelight.preferences.PreferenceConfiguration;
+import com.limelight.ui.StreamPresentation;
 
 import net.ihuprobe.stream.car.Caps;
 import net.ihuprobe.stream.car.Plan;
@@ -97,6 +98,37 @@ public class CarOutputTest {
         config = PreferenceConfiguration.readPreferences(app);
         CarOutput.network(app, config);
         assertEquals("host 0", config.fecChoice.wireValue + " " + config.networkGraceSeconds);
+    }
+
+    /** The menu says "Stream starting" while the width or the format is 0. The phone's decoder tells neither of them. */
+    @Test
+    public void theMenuKnowsThePictureOnTheCar() throws Exception {
+        Game game = Robolectric.buildActivity(Game.class, new Intent()).get();
+        assertEquals("no car", 0, CarOutput.forMenu(game, 0, 748));
+        game.externalPresentation = new StreamPresentation(game, add("Volvo Sensus"));
+        assertEquals("no picture yet", 0, CarOutput.forMenu(game, 0, 748));
+        try {
+            carPictures(1);
+            assertEquals(748, CarOutput.forMenu(game, 0, 748));
+            assertEquals("the phone knows better", 1080, CarOutput.forMenu(game, 1080, 748));
+        } finally {
+            carPictures(0);
+            game.externalPresentation = null;
+        }
+    }
+
+    /** The car link as it is after so many pictures; 0: without a stream. */
+    private static void carPictures(long count) throws Exception {
+        Class<?> type = Class.forName("net.ihuprobe.stream.car.CarPicture");
+        java.lang.reflect.Constructor<?> make = type.getDeclaredConstructors()[0];
+        make.setAccessible(true);
+        Object picture = make.newInstance(null, 6000, (java.util.function.LongSupplier) () -> 0);
+        java.lang.reflect.Field pictures = type.getDeclaredField("pictures");
+        pictures.setAccessible(true);
+        pictures.setLong(picture, count);
+        java.lang.reflect.Field now = Class.forName("net.ihuprobe.stream.car.CarService").getDeclaredField("picture");
+        now.setAccessible(true);
+        now.set(null, count == 0 ? null : picture);
     }
 
     /** What an older version or the person stored has no effect on a stream to a car that is a display. */

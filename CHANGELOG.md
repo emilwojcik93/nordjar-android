@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.3
+
+- The menu of a stream says how the stream is while the picture is on the car. In 0.9.2 it still said "Stream starting".
+
 ## 0.9.2
 
 - The menu of a stream says how the stream is while the picture is on the car.

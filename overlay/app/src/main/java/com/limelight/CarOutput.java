@@ -273,11 +273,12 @@ final class CarOutput {
     }
 
     /**
-     * The format of the picture for the menu of a stream. The decoder of the phone does not run while the picture goes
-     * straight to the car, and the menu would say "Stream starting" for ever.
+     * The width, height or format of the picture for the menu of a stream. Only the decoder of the phone tells them to
+     * Nightjar, and it does not run while the picture goes straight to the car. While one of them is 0, the menu says
+     * "Stream starting".
      */
-    static int videoFormat(Game game, int phone) {
-        return phone == 0 && onCar(game) && videoStarted() ? MoonBridge.VIDEO_FORMAT_H264 : phone;
+    static int forMenu(Game game, int phone, int asked) {
+        return phone == 0 && onCar(game) && videoStarted() ? asked : phone;
     }
 
     /** True while the stream of this screen is on the car. */

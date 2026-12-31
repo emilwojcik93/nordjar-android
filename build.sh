@@ -13,7 +13,7 @@ set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 src=${1:?usage: build.sh /path/to/nightjar}
 base=$(sed -n 's/^commit=//p' "$here/ci/nightjar.version")
-version=0.9.2
+version=0.9.3
 commit=$(git -C "$here" rev-parse --short HEAD 2> /dev/null || echo unknown)
 variant=${VARIANT:-Release}
 cd "$src"

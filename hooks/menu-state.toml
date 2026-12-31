@@ -3,5 +3,21 @@ lose = "The menu of a stream says \"Stream starting\" all the time while the pic
 
 [[edit]]
 file = 'app/src/main/java/com/limelight/GameMenuActions.java'
+find = 'options.streamWidth = $WIDTH;'
+put = 'options.streamWidth = CarOutput.forMenu(game, $WIDTH, game.prefConfig.width);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMenuActions.java'
+find = 'options.streamHeight = $HEIGHT;'
+put = 'options.streamHeight = CarOutput.forMenu(game, $HEIGHT, game.prefConfig.height);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMenuActions.java'
 find = 'options.videoFormat = $PHONE;'
-put = 'options.videoFormat = CarOutput.videoFormat(game, $PHONE);'
+put = 'options.videoFormat = CarOutput.forMenu(game, $PHONE, com.limelight.nvstream.jni.MoonBridge.VIDEO_FORMAT_H264);'
+
+# No change: only a check. If Nightjar asks for another value here, the three edits above are not enough.
+[[edit]]
+file = 'app/src/main/java/com/limelight/ui/StreamMenuLinePage.java'
+find = 'boolean starting = o.videoFormat == 0 || o.streamWidth <= 0;'
+put = 'boolean starting = o.videoFormat == 0 || o.streamWidth <= 0;'
