@@ -223,7 +223,7 @@ public final class Tests {
     private static void server() throws Exception {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
-        server.start();
+        begin(server);
         try {
             try {
                 new CarServer(new Context(), app).start();
@@ -280,7 +280,7 @@ public final class Tests {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
         server.askKeptMs = 600;
-        server.start();
+        begin(server);
         try {
             String hash;
             try (Car car = new Car(1)) {
@@ -311,7 +311,7 @@ public final class Tests {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
         server.askKeptMs = 400;
-        server.start();
+        begin(server);
         try {
             try (Car car = new Car(1)) {
                 same("unknown car waits", 20, car.next());
@@ -339,7 +339,7 @@ public final class Tests {
     private static void slot() throws Exception {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
-        server.start();
+        begin(server);
         try {
             try (Car known = new Car(1)) {
                 same("unknown car waits", 20, known.next());
@@ -366,13 +366,29 @@ public final class Tests {
         }
     }
 
+    /** Starts the server. The port of the server before can take a moment to become free. */
+    private static void begin(CarServer server) throws Exception {
+        long end = android.os.SystemClock.elapsedRealtime() + 3000;
+        while (true) {
+            try {
+                server.start();
+                return;
+            } catch (java.net.BindException e) {
+                if (android.os.SystemClock.elapsedRealtime() > end) {
+                    throw e;
+                }
+                android.os.SystemClock.sleep(20);
+            }
+        }
+    }
+
     /** An unknown car that nobody answers makes room after a while; the question stays. */
     private static void room() throws Exception {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
         same("an unknown car holds the place this long at most", 20000L, server.holdMs);
         server.holdMs = 500;
-        server.start();
+        begin(server);
         try {
             try (Car stranger = new Car(1, "IHUTEST-00000002")) {
                 same("a stranger waits", 20, stranger.next());
@@ -393,7 +409,7 @@ public final class Tests {
         CarServer server = new CarServer(new Context(), app);
         same("a question lasts at most", 120000L, server.askMaxMs);
         server.askMaxMs = 800;
-        server.start();
+        begin(server);
         try {
             try (Car car = new Car(1)) {
                 same("unknown car waits", 20, car.next());
@@ -433,7 +449,7 @@ public final class Tests {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
         server.settings("film_buffer=50\n");
-        server.start();
+        begin(server);
         try (Car car = new Car(1 | 4 | 64)) {
             car.next();
             server.decide(server.question()[0], true);
@@ -476,7 +492,7 @@ public final class Tests {
     private static void echo() throws Exception {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
-        server.start();
+        begin(server);
         try (java.net.DatagramSocket phone = new java.net.DatagramSocket()) {
             phone.setSoTimeout(500);
             byte[] ask = new byte[16];
@@ -504,7 +520,7 @@ public final class Tests {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
         server.settings("touch=1\n");
-        server.start();
+        begin(server);
         try {
             try (Car car = new Car(1 | 4 | 64)) {
                 same("unknown car waits", 20, car.next());
@@ -602,7 +618,7 @@ public final class Tests {
     private static void full() throws Exception {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
-        server.start();
+        begin(server);
         try (Car car = new Car(1 | 4 | 64)) {
             if (car.next() == 20) {
                 server.decide(server.question()[0], true);
@@ -657,7 +673,7 @@ public final class Tests {
     private static void newCar() throws Exception {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
-        server.start();
+        begin(server);
         try {
             String[][] cases = {{"ask", "usb"}, {"ask", "hotspot"}, {"usb", "hotspot"}, {"usb", "usb"}, {"always", "hotspot"},
                     {"always", "other"}};
@@ -709,7 +725,7 @@ public final class Tests {
         app.newCar = "always";
         app.way = "usb";
         CarServer server = new CarServer(new Context(), app);
-        server.start();
+        begin(server);
         try (Car old = new Car(1 | 4 | 64)) {
             old.next();
             old.next();
@@ -764,7 +780,7 @@ public final class Tests {
         App app = new App();
         CarServer server = new CarServer(new Context(), app);
         server.settings("touch=1\nlog=1\n");
-        server.start();
+        begin(server);
         long end = android.os.SystemClock.elapsedRealtime() + seconds * 1000L;
         long sound = 0;
         boolean begun = false;
