@@ -95,4 +95,9 @@ The workflow `nightjar` looks once a day. GitHub stops the schedule of a reposit
 
 ## Method
 
-Make small changes, with one check for each.
+- Make small steps, with one check for each. Write the test first where possible, see it fail, then see it pass.
+- Think first and state each assumption. Write the least code. Change only what is necessary.
+- For large work, give the parts to agents with roles (search, build, break, review). Two agents never write to the same files.
+- An agent that did not write the code reviews it.
+- Write all text in English in the style of ASD-STE100: short sentences, active voice, one term for one thing.
+- Use skills and MCP servers where they help.
