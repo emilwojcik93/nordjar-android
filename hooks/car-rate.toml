@@ -1,0 +1,17 @@
+why = "The car sets the bit rate and the frame rate. Its decoder takes 20 Mbit/s at most."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameAdaptation.java'
+in = 'int mostKbps()'
+find = 'return $V;'
+put = 'return CarOutput.mostKbps(CarOutput.onCar(game), $V);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameRateChangeControl.java'
+in = 'void showRateChangeDialog()'
+start = 'if (CarOutput.rateIsTheCars(game)) return;'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMenuActions.java'
+find = 'options.rateChange = $A;'
+put = 'options.rateChange = $A && !CarOutput.onCar(game);'

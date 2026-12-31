@@ -1,0 +1,19 @@
+why = "The numbers of a stream show on the car as the settings of the car say, not the overlay of Nightjar."
+lose = "The car does not show the numbers of a stream, and the overlay of Nightjar can show on the car."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameOverlays.java'
+in = 'void bindPerformanceOverlay()'
+start = 'CarNumbers.attach(game);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameOverlays.java'
+in = 'void setPerformanceOverlayVisible('
+find = 'game.performanceOverlayScroll.setVisibility($V ? View.VISIBLE : View.GONE);'
+put = 'game.performanceOverlayScroll.setVisibility($V && !CarOutput.onCar(game) ? View.VISIBLE : View.GONE);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameOverlays.java'
+in = 'void togglePerformanceOverlay()'
+find = 'setPerformanceOverlayVisible($V);'
+after = 'CarOutput.overlayElsewhere(game, $V);'

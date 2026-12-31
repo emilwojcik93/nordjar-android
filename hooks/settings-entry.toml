@@ -1,0 +1,6 @@
+why = "The settings of the car are in the settings of the app."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/preferences/SettingsRootFragment.java'
+find = 'addPreferencesFromResource(R.xml.preferences_root);'
+after = 'CarSettingsEntry.addTo(getPreferenceScreen(), getActivity());'

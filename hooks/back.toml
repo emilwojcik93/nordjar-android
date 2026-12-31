@@ -1,0 +1,25 @@
+why = "Back works on each page of Android 14: Android registers its own Back with a hidden call."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/ui/NightjarActivity.java'
+in = 'void onCreate(Bundle state)'
+find = 'super.onCreate(state);'
+put = '''
+// Android registers its own Back here, with a hidden call that BackSounds does not have: a page without a
+        // Back of its own, as GameDetailActivity, would keep the person on it.
+        plainBack = true;
+        super.onCreate(state);
+        plainBack = false;'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/ui/NightjarActivity.java'
+in = 'getOnBackInvokedDispatcher()'
+start = 'if (plainBack) return super.getOnBackInvokedDispatcher();'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/ui/NightjarActivity.java'
+in = 'class NightjarActivity'
+end = '''
+
+/** Android's own part of onCreate runs. */
+private boolean plainBack;'''

@@ -1,0 +1,7 @@
+why = "The car link needs the permission for its service also in a build that does not update itself."
+
+[[edit]]
+file = 'app/src/store/AndroidManifest.xml'
+find = '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" tools:node="remove" />'
+put = '<!-- NordJar keeps FOREGROUND_SERVICE_CONNECTED_DEVICE for the car link. -->'
+gone = 'Nothing removes the permission. The build checks the manifest of the release.'

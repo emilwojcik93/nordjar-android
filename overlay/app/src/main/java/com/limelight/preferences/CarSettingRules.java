@@ -31,7 +31,7 @@ public final class CarSettingRules {
     private static final String[] UNSUPPORTED = {
             "checkbox_enable_hdr", "simple_hdr", "hdr_calibration", "checkbox_hdr_max_brightness", "list_hdr_format",
             "list_rtx_hdr", "color_lut", "sharp_color", "checkbox_enable_sdr_10bit", "checkbox_vrr", "list_frame_generation",
-            "checkbox_frame_warp", "checkbox_motion_cover"};
+            "checkbox_frame_warp", "checkbox_motion_cover", "checkbox_hdr_window_color_mode"};
     /** The screen "Car" has these. */
     private static final String[] REPLACED = {
             "video_format", // "Kodek"
@@ -43,7 +43,7 @@ public final class CarSettingRules {
             "checkbox_reduce_refresh_rate", "video_scaling", "video_alignment", "picture_position",
             "checkbox_vulkan_render", "list_direct_to_screen", "list_mtk_low_latency_mode",
             "list_low_latency_release_mode", "list_decoder_cpu_warmup", "gpu_driver",
-            "list_hevc_low_latency_mode", "list_av1_low_latency_mode"};
+            "list_hevc_low_latency_mode", "list_av1_low_latency_mode", "custom_decoder_flags"};
     /** Act on the sound output of the phone. */
     private static final String[] PHONE_SOUND = {
             "checkbox_spatial_sound", "checkbox_enable_audiofx", "checkbox_audio_passthrough",
@@ -99,7 +99,9 @@ public final class CarSettingRules {
             HostStreamRow host = fragment.setting(row[0]);
             int reason = reason(context, row[1]);
             if (host != null && reason != 0) {
-                host.off(context.getString(reason));
+                // Off because of the car, with the reason under the name.
+                host.setEnabled(false);
+                host.setChoice("—", context.getString(reason));
             }
         }
     }

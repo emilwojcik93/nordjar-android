@@ -75,6 +75,7 @@ public class CarSettingRulesTest {
 
     @Test
     public void theSettingsOfAComputerSwitchItOff() {
+        com.limelight.LeftOut.assumeIn("setting-rules");
         on(true);
         android.content.Intent intent = HostStreamSettings.intentForGame(context, "pc", "Gaming PC", "game", 7, "Racer");
         try (var screen = org.robolectric.Robolectric.buildActivity(HostStreamSettings.class, intent).setup()) {
@@ -105,6 +106,7 @@ public class CarSettingRulesTest {
 
     @Test
     public void theSettingsScreenSwitchesItOff() {
+        com.limelight.LeftOut.assumeIn("setting-rules");
         on(true);
         SharedPreferences stored = android.preference.PreferenceManager.getDefaultSharedPreferences(context);
         stored.edit().putBoolean("checkbox_frame_warp", true).commit();

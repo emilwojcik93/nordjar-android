@@ -1,0 +1,8 @@
+why = "The page about the app shows the version of Nightjar."
+lose = "The page about the app does not show the version of Nightjar."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/preferences/StreamSettingsRowBindings.java'
+find = 'BuildConfig.VERSION_NAME'
+put = 'BuildConfig.VERSION_NAME + " · Nightjar " + BuildConfig.NIGHTJAR_VERSION'
+count = 'all'

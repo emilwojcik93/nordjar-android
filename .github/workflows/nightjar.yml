@@ -1,4 +1,4 @@
-# Once a day: is there a new stable release of Nightjar? If yes: move the patches to it, build and run all tests. All
+# Once a day: is there a new stable release of Nightjar? If yes: move our changes to it, build and run all tests. All
 # good: raise our version, commit, tag, and start release.yml for a pre-release. Not good: one issue. A tag of the
 # version in the sources without a release is started again. A success closes the issue.
 # The jobs that run code of Nightjar have no secret and no write permission.
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Look for a new release and try the patches
+      - name: Look for a new release and try our changes
         id: look
         env:
           GH_TOKEN: ${{ github.token }}
@@ -55,6 +55,17 @@ jobs:
           name: nightjar-report
           path: ${{ runner.temp }}/report.md
           retention-days: 14
+      # An early sign: what the next release of Nightjar can break. It never fails the run and opens no issue.
+      - name: Try our changes on the main branch of Nightjar
+        if: always()
+        continue-on-error: true
+        run: |
+          code=0
+          ci/history.sh main > "$RUNNER_TEMP/main.txt" || code=$?
+          { printf '~~~~~~\n'; cat "$RUNNER_TEMP/main.txt"; printf '~~~~~~\n'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" != 0 ] || ! grep -q 'left out: none ; do not fit: none$' "$RUNNER_TEMP/main.txt"; then
+              echo "::warning::Not all of our changes fit the main branch of Nightjar. See the summary of this job."
+          fi
 
   # The release of the version in the sources: a tag without a release means that release.yml failed or never ran.
   release:
@@ -114,16 +125,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          rm patches/*.patch
-          cp "$RUNNER_TEMP"/source/patches/*.patch patches/
-          cp "$RUNNER_TEMP"/source/ci/nightjar.version ci/
+          was=$(sed -n 's/^tag=v//p' ci/nightjar.version)
+          cp "$RUNNER_TEMP/source/nightjar.version" ci/
+          commit=$(sed -n 's/^commit=//p' ci/nightjar.version)
+          [[ $commit =~ ^[0-9a-f]{40}$ ]] || { echo "Unexpected commit"; exit 1; }
+          sed -i "s|/nightjar) $was (GPL|/nightjar) ${TAG#v} (GPL|" README.md
+          sed -i "/^| Nightjar $was, the base/{s/Nightjar $was,/Nightjar ${TAG#v},/; s/commit \`[0-9a-f]*\`/commit \`${commit:0:7}\`/}" THIRD-PARTY.md
           old=$(sed -n 's/^version=//p' build.sh)
           new="${old%.*}.$((${old##*.} + 1))"
           sed -i "s/^version=.*/version=$new/" build.sh
           sed -i "0,/^## /s//## $new\n\n- Nightjar ${TAG#v}.\n\n## /" CHANGELOG.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add build.sh CHANGELOG.md ci/nightjar.version patches
+          git add build.sh CHANGELOG.md README.md THIRD-PARTY.md ci/nightjar.version
           git commit -qm "build: Nightjar $TAG, NordJar $new"
           git tag "v$new"
           git push --atomic origin HEAD:main "v$new"

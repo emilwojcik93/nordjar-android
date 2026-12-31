@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.1
+
+- Nightjar 8.3.0.
+- Our changes are hooks, new files and steps of the build. Fewer releases of Nightjar need a repair by a person.
+- A new address of the log server deletes the stored token.
+- The "Cancel" button of our dialogs is in English.
+- With the car switch on, "HDR window color mode" and "Custom decoder flags" are off.
+
 ## 0.9.0
 
 - All texts are in English, also the lines of numbers on the car screen.

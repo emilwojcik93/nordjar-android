@@ -1,0 +1,7 @@
+why = "A search in the settings finds the settings of the car."
+lose = "A search in the settings does not find the settings of the car."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/preferences/StreamSettingsSearchAndSummaries.java'
+find = 'if (!query.isEmpty() && SettingsSearch.matches(query, fragment.getString(R.string.profiles_title),'
+before = 'resultCount += CarSettingsEntry.search(screen, activity, query);'

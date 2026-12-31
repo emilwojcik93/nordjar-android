@@ -1,0 +1,12 @@
+why = "A setting for something that the car cannot do is off, with the reason."
+lose = "The settings do not show which choices do nothing in the car."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/preferences/StreamSettingsSearchAndSummaries.java'
+in = 'void showWhenReasons('
+end = 'CarSettingRules.apply(fragment);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/preferences/HostStreamSettings.java'
+find = 'HostStreamProfileSummary.updateSummaries(this, $A);'
+after = 'CarSettingRules.applyHost(this);'

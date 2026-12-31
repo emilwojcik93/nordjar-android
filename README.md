@@ -3,7 +3,7 @@
 
 NordJar is an Android app that streams a game from your computer and shows it on the screen of a car with an IHU 3.0. It is for a person who plays in a parked car, with the phone as the controls.
 
-NordJar is a changed copy of [Nightjar](https://github.com/RamazanKara/nightjar) 8.1.7 (GPL-3.0), modified in 2026 by emilwojcik93. The authors of Nightjar did not make it and do not support it. Do not send them problems with NordJar.
+NordJar is a changed copy of [Nightjar](https://github.com/RamazanKara/nightjar) 8.3.0 (GPL-3.0), modified in 2026 by emilwojcik93. The authors of Nightjar did not make it and do not support it. Do not send them problems with NordJar.
 
 **This is an experiment.** Volvo, YouTube, Jellyfin, Google and the authors of Nightjar, Moonlight and Sunshine have no part in it. It is made for an IHU 3.0. Use it at your own risk.
 
@@ -104,7 +104,7 @@ The group "For developers" in the car settings has these rows:
 
 ## New versions
 
-A workflow looks each day for a new release of Nightjar. If the patches fit and all tests pass, it makes a pre-release with the note "Not tested in a car". Obtainium shows pre-releases only if you select "Include prereleases". If something does not work, the workflow opens one issue.
+A workflow looks each day for a new release of Nightjar. If our changes fit and all tests pass, it makes a pre-release with the note "Not tested in a car". The note names each feature that this build leaves out, and each thing that a person must check. Obtainium shows pre-releases only if you select "Include prereleases". If something does not work, the workflow opens one issue.
 
 ## Check the APK
 
@@ -126,8 +126,9 @@ The complete source of a release is:
 | Folder | Content |
 |---|---|
 | `overlay/` | New files: the car link, the car settings, "Available here", the delay test, texts, the icon |
-| `patches/` | One patch for each changed file of Nightjar: the stream goes to the car, settings that the car cannot use are off, questions can answer themselves, English only, the name for the PC, the version and links of this app |
-| `brand/` | Pictures that replace the logos of Nightjar |
+| `hooks/` | One file for each feature: the calls of our code in the code of Nightjar. A hook names its place by code, not by line |
+| `ci/` | `apply.sh` puts all changes into Nightjar, `history.sh` tries them on more releases, `update.sh` moves to a new release |
+| `brand/` | Our pictures. Each picture of Nightjar gets one of them |
 | `build.sh` | It changes the name "Nightjar" to "NordJar" in the texts |
 
 The licence of the whole is the GNU General Public License, version 3 (GPL-3.0). A file that is wholly ours can say "or later" in its header. See [LICENSE](LICENSE) and [THIRD-PARTY.md](THIRD-PARTY.md).

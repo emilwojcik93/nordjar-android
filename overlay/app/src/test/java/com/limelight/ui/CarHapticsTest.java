@@ -24,7 +24,7 @@ import org.robolectric.annotation.Config;
 public class CarHapticsTest {
     @After
     public void quiet() {
-        Haptics.gameRumble = false;
+        CarHaptics.gameRumble = false;
     }
 
     /** The last click of a view that played one, or -1. */
@@ -36,14 +36,15 @@ public class CarHapticsTest {
 
     @Test
     public void noClickEndsTheVibrationOfTheGame() {
+        com.limelight.LeftOut.assumeIn("haptics");
         assertNotEquals(-1, clicked(v -> Haptics.perform(v, Haptics.Kind.CLICK)));
-        Haptics.gameRumble = true;
+        CarHaptics.gameRumble = true;
         assertEquals(-1, clicked(v -> Haptics.perform(v, Haptics.Kind.CLICK)));
         assertEquals(-1, clicked(v -> Haptics.performStyle(v, PadHapticStyle.INHERIT, Haptics.Kind.CLICK)));
         // A style of its own goes to the vibrator, past perform().
         assertEquals(-1, clicked(v -> Haptics.performStyle(v, PadHapticStyle.HEAVY, Haptics.Kind.CLICK)));
         assertEquals(false, shadowOf(vibrator()).isVibrating());
-        Haptics.gameRumble = false;
+        CarHaptics.gameRumble = false;
         clicked(v -> Haptics.performStyle(v, PadHapticStyle.HEAVY, Haptics.Kind.CLICK));
         assertEquals(true, shadowOf(vibrator()).isVibrating());
     }

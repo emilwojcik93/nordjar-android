@@ -1,0 +1,28 @@
+why = "A backup never takes the log files of the app."
+
+[[edit]]
+file = 'app/src/main/res/xml/backup_rules.xml'
+find = '</full-backup-content>'
+before = '''
+<!-- NordJar: the log files stay on the phone. -->
+<exclude domain="file" path="crash.txt"/>
+<exclude domain="external" path="nordjar.log"/>
+<exclude domain="external" path="nordjar-previous.log"/>'''
+
+[[edit]]
+file = 'app/src/main/res/xml/backup_rules_s.xml'
+find = '</cloud-backup>'
+before = '''
+<!-- NordJar: the log files stay on the phone. -->
+<exclude domain="file" path="crash.txt"/>
+<exclude domain="external" path="nordjar.log"/>
+<exclude domain="external" path="nordjar-previous.log"/>'''
+
+[[edit]]
+file = 'app/src/main/res/xml/backup_rules_s.xml'
+find = '</device-transfer>'
+before = '''
+<!-- NordJar: the log files stay on the phone. -->
+<exclude domain="file" path="crash.txt"/>
+<exclude domain="external" path="nordjar.log"/>
+<exclude domain="external" path="nordjar-previous.log"/>'''

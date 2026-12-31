@@ -139,7 +139,7 @@ public final class DelayActivity extends NightjarActivity {
         if (!missing.isEmpty()) {
             new MaterialAlertDialogBuilder(this)
                     .setMessage(R.string.car_measure_why)
-                    .setNegativeButton(android.R.string.cancel, null)
+                    .setNegativeButton(R.string.car_cancel, null)
                     .setPositiveButton(android.R.string.ok,
                             (d, w) -> requestPermissions(missing.toArray(new String[0]), 1))
                     .show();
@@ -365,7 +365,7 @@ public final class DelayActivity extends NightjarActivity {
     private void askAgain() {
         new MaterialAlertDialogBuilder(this)
                 .setMessage(R.string.car_measure_again_ask)
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     results.clear();
                     save();
@@ -392,7 +392,7 @@ public final class DelayActivity extends NightjarActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.car_measure_apply)
                 .setItems(names.toArray(new String[0]), (d, i) -> preview(best.get(which.get(i))))
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .show();
     }
 
@@ -419,7 +419,7 @@ public final class DelayActivity extends NightjarActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.car_measure_apply)
                 .setMessage(t.toString())
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     android.content.SharedPreferences.Editor edit = settings.preferences().edit();
                     values.forEach((key, value) -> {

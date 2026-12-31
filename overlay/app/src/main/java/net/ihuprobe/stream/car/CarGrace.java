@@ -3,7 +3,7 @@ package net.ihuprobe.stream.car;
 
 /**
  * The patience in a network gap of the car stream that starts. Nightjar gives it to the connection from its settings,
- * which it reads again there: a patch asks here first. So its settings stay as they are.
+ * which it reads again there: a hook asks here first. So its settings stay as they are.
  */
 public final class CarGrace {
     private static volatile int seconds = -1;

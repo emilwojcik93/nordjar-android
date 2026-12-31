@@ -1,0 +1,88 @@
+why = "The stream screen finds the car, chooses the request for it and gives it picture and sound."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameStreamUiSetup.java'
+find = 'game.app.setHostCapabilities($A);'
+after = 'CarOutput.choose(game);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameStreamUiSetup.java'
+find = 'game.streamRecovery.restoreSessionBitrate();'
+after = 'CarOutput.size(game);'
+[[edit.or]]
+find = 'game.requestedFrameRate = $A;'
+before = 'CarOutput.size(game);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameStreamUiSetup.java'
+find = '.setNeverReplace($A)'
+put = '.setNeverReplace($A || CarOutput.startedAgain(game))'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameStreamUiSetup.java'
+find = 'StreamConfiguration config = new StreamConfiguration.Builder() $CHAIN .build();'
+put = '''
+StreamConfiguration config = CarOutput.request(game, new StreamConfiguration.Builder()
+                $CHAIN)
+                .build();'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameConnection.java'
+in = 'void connectionStarted('
+start = 'CarOutput.connected();'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameConnection.java'
+find = '= renderers($ARGS);'
+put = '= CarOutput.renderers(game, renderers($ARGS));'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameVideoOutput.java'
+find = 'hint.setVisibility(View.VISIBLE);'
+after = 'CarOutput.buttons(game, display, hint);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameVideoOutput.java'
+find = '!game.prefConfig.followScreen($D)'
+put = '(CarOutput.is($D) || !game.prefConfig.followScreen($D))'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameVideoOutput.java'
+in = 'void initializeVideoOutput('
+find = 'new Point(); $D.getRealSize($S);'
+put = 'new Point(); CarOutput.realSize($D, $S);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameVideoOutput.java'
+in = 'void onExternalDisplayAdded('
+find = 'int $R = game.getIntent().getIntExtra(EXTRA_OUTPUT_DISPLAY, $B);'
+before = 'CarOutput.appeared(game, displayId);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameVideoOutput.java'
+find = 'game.getIntent().putExtra(EXTRA_OUTPUT_DISPLAY, $ID);'
+after = 'CarOutput.chosen(game, $ID);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameRecovery.java'
+in = 'void startReconnect('
+find = 'game.recoveryHandoffInProgress = true;'
+after = '''
+final boolean outputChange = game.outputSwitchPending;
+CarOutput.next(game, retry, outputChange);'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameRecovery.java'
+in = 'void startReconnect('
+find = 'game.runOnUiThread(() -> { if (game.foreground'
+before = 'CarOutput.settle(game, outputChange);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameRecovery.java'
+in = 'boolean videoStarted()'
+start = 'if (CarOutput.videoStarted()) return true;'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/nvstream/NvConnectionPreflight.java'
+find = 'NetworkGrace.nativeMilliseconds($A)'
+put = 'NetworkGrace.nativeMilliseconds(net.ihuprobe.stream.car.CarGrace.or($A))'

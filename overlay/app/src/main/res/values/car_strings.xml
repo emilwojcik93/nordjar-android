@@ -150,6 +150,7 @@
         <item>away while driving</item>
         <item>covered by the car</item>
     </string-array>
+    <string name="car_cancel">Cancel</string>
     <string name="car_video_output">The car is “Volvo Sensus”. Set its picture and sound on the screen “Car”.</string>
     <string name="car_overlay_elsewhere">With the car, the numbers are set on the screen “Car”.</string>
     <string name="car_phone_picture_only">The picture goes straight to the car, so this setting of the phone does nothing.</string>

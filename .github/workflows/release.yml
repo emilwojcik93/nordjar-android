@@ -60,6 +60,19 @@ jobs:
           if [ "$PRERELEASE" = true ]; then kind=(--prerelease --latest=false); fi
           { if [ "$PRERELEASE" = true ]; then
                 printf 'Automatic build for Nightjar %s. Not tested in a car.\n\n' "${tag#v}"
+                # Only the lines of our features: a name and our text.
+                if grep -qE '^### [a-z0-9-]+: left out\. ' release/apply-report.md; then
+                    printf 'This build leaves out:\n\n'
+                    sed -nE 's/^### ([a-z0-9-]+): left out\. /- \1: /p' release/apply-report.md
+                    printf '\n'
+                fi
+                # The notes: a text of ours, with names in plain characters.
+                if grep -qE '^### ([a-z0-9-]+: note$|note: )' release/apply-report.md; then
+                    printf 'To check:\n\n'
+                    sed -nE -e 's/^### ([a-z0-9-]+): note$/- \1: a thing that this feature removes or replaces is not there./p' \
+                        -e 's/^### note: ([A-Za-z0-9 _.:\/-]+)$/- \1/p' release/apply-report.md
+                    printf '\n'
+                fi
             fi
             awk -v v="## $version" '$0 == v { on = 1; next } /^## / { on = 0 } on' CHANGELOG.md
             printf '\nSource (GPL-3.0): this repository at the tag %s, and [Nightjar %s](%s).\n' \

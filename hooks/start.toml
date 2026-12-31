@@ -1,0 +1,7 @@
+why = "The app starts the link to the car."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/NightjarApplication.java'
+in = 'void onCreate()'
+find = 'super.onCreate();'
+after = 'net.ihuprobe.stream.car.CarLink.install(this);'

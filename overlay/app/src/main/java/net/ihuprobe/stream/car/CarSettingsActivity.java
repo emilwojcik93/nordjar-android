@@ -413,7 +413,7 @@ public final class CarSettingsActivity extends NightjarActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(title)
                 .setMultiChoiceItems(R.array.car_group_names, checked, (dialog, which, on) -> checked[which] = on)
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
                     Set<String> groups = new LinkedHashSet<>();
                     for (int i = 0; i < checked.length; i++) {
@@ -515,7 +515,7 @@ public final class CarSettingsActivity extends NightjarActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.car_driving_ask_title)
                 .setMessage(R.string.car_driving_ask)
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .setPositiveButton(R.string.car_driving_ask_yes, (dialog, which) -> {
                     edit().putBoolean("driving", true).apply();
                     toggle.setChecked(true);
@@ -539,7 +539,7 @@ public final class CarSettingsActivity extends NightjarActivity {
                     cars.edit().remove(keys.get(which)).apply();
                     update();
                 })
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .show();
     }
 
@@ -572,10 +572,16 @@ public final class CarSettingsActivity extends NightjarActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.car_dev_server)
                 .setView(field)
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
-                    edit().putString("remoteLogServer", field.getText().toString().replaceAll("\\s", "")
-                            .replaceFirst("(?i)^https?://", "").replaceFirst("/+$", "")).apply();
+                    String old = settings.remoteLogServer();
+                    String server = field.getText().toString().replaceAll("\\s", "")
+                            .replaceFirst("(?i)^https?://", "").replaceFirst("/+$", "");
+                    // The token is for one server. Another address never gets it.
+                    if (!old.isEmpty() && !old.equals(server)) {
+                        SecretToken.write(settings.preferences(), "");
+                    }
+                    edit().putString("remoteLogServer", server).apply();
                     update();
                 })
                 .show();
@@ -598,7 +604,7 @@ public final class CarSettingsActivity extends NightjarActivity {
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.car_dev_token)
                 .setView(field)
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .setNeutralButton(R.string.car_dev_token_delete, (d, which) -> {
                     SecretToken.write(settings.preferences(), "");
                     update();
@@ -654,7 +660,7 @@ public final class CarSettingsActivity extends NightjarActivity {
                     dialog.dismiss();
                     update();
                 })
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .show();
     }
 

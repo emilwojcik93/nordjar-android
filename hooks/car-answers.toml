@@ -1,0 +1,72 @@
+why = "With a car, a question that the person answered before answers itself."
+lose = "With a car, the app asks again the questions that you set to answer themselves."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/AppView.java'
+find = 'UiHelper.showDialog(this, new com.limelight.ui.NavigationDialogBuilder(this).startOnCancel().setMessage($M).setPositiveButton($P).setNegativeButton($N).create());'
+put = '''
+UiHelper.showDialog(this, com.limelight.preferences.CarSettingRules.answeredOtherGame(this, new com.limelight.ui.NavigationDialogBuilder(this).startOnCancel()
+                .setMessage($M)
+                .setPositiveButton($P)
+                .setNegativeButton($N).create(),
+                com.limelight.preferences.CarSettingRules.playsElsewhere(computer)));'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/ShortcutTrampoline.java'
+find = 'app.matchesRunningApp(details.runningGameId, details.runningGameUuid)'
+put = '''
+app.matchesRunningApp(details.runningGameId, details.runningGameUuid)
+                        || com.limelight.preferences.CarSettingRules.goesOtherGame(this,
+                                com.limelight.preferences.CarSettingRules.playsElsewhere(details))'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/console/ReplaceRunningPrompt.java'
+find = 'return build(activity, plan.runningTitle, $REST);'
+put = '''
+return com.limelight.preferences.CarSettingRules.answeredOtherGame(activity,
+                build(activity, plan.runningTitle, $REST),
+                page.playingElsewhere || page.runsForOtherDevice);'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMoveFlow.java'
+find = 'game.menuActions.showTerminalDialog(builder.create());'
+put = '''
+game.menuActions.showTerminalDialog(com.limelight.preferences.CarSettingRules.answered(game, com.limelight.preferences.CarSettingRules.ELSEWHERE,
+                builder.create(), android.content.DialogInterface.BUTTON_NEUTRAL));'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMoveFlow.java'
+in = 'void launchConfirmationRequired('
+find = 'StreamMove played = $A;'
+after = '''
+// NordJar: also for a session that would be ended, not only replaced.
+boolean elsewhere = played != null || confirmation.isTerminate() && playedElsewhere(game) != null;'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMoveFlow.java'
+in = 'void launchConfirmationRequired('
+find = 'dialog.setCanceledOnTouchOutside(false);'
+after = 'com.limelight.preferences.CarSettingRules.answeredOtherGame(game, dialog, elsewhere);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameXboxRumbleQuestion.java'
+find = 'shown.add($A);'
+after = '''
+// NordJar: with the picture on the car, the person may not want to be asked. Nothing is remembered.
+if (CarOutput.onCar(game) && com.limelight.preferences.CarSettingRules.goes(game, com.limelight.preferences.CarSettingRules.RUMBLE)) {
+    askIn(0);
+    return;
+}'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMenuActions.java'
+find = 'showStreamDialog(new NavigationDialogBuilder(game).startOnCancel().setTitle(R.string.stream_disconnect).setMessage($M).setNegativeButton($N).setPositiveButton($P).create());'
+put = '''
+showStreamDialog(CarOutput.answered(game, com.limelight.preferences.CarSettingRules.DISCONNECT, new NavigationDialogBuilder(game).startOnCancel().setTitle(R.string.stream_disconnect)
+                .setMessage($M).setNegativeButton($N)
+                .setPositiveButton($P).create()));'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMenuActions.java'
+find = 'showStreamDialog(hostExitDialog($A));'
+put = 'showStreamDialog(CarOutput.answered(game, com.limelight.preferences.CarSettingRules.CLOSE, hostExitDialog($A)));'

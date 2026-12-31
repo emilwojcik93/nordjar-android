@@ -199,7 +199,7 @@ public final class SupportedActivity extends NightjarActivity {
                     d.dismiss();
                     build();
                 })
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .show();
     }
 
@@ -217,7 +217,7 @@ public final class SupportedActivity extends NightjarActivity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.car_supported_set)
                 .setMessage(t.toString())
-                .setNegativeButton(android.R.string.cancel, null)
+                .setNegativeButton(R.string.car_cancel, null)
                 .setPositiveButton(android.R.string.ok, (d, w) -> {
                     changes.forEach(this::set);
                     build();

@@ -1,0 +1,34 @@
+why = "The on-screen controller of the phone plays while the picture is on the car."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameOnscreenControls.java'
+in = 'boolean onscreenControlsShown()'
+start = 'if (game.prefConfig != null && CarOutput.padWanted(game)) return !movingGameButtons();'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameTouchInput.java'
+find = 'game.prefConfig.onscreenController = $E;'
+after = 'CarOutput.wantsPad(game, $E);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameStreamUiSetup.java'
+find = 'game.controllerHandler = new ControllerHandler($A);'
+after = 'game.controllerHandler.carPad.inUse = () -> CarOutput.padWanted(game);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerHandler.java'
+in = 'class ControllerHandler'
+start = '''
+/** NordJar: which of the on-screen controller and a real one the person holds. */
+public final CarPad carPad = new CarPad(this);'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerHandler.java'
+in = 'void sendControllerInputPacket('
+start = 'carPad.input(originalContext);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerHandler.java'
+in = 'void reportOscState('
+find = 'defaultContext.inputMap = $A;'
+after = 'carPad.onscreenInput();'

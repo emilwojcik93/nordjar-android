@@ -2,6 +2,7 @@
 package net.ihuprobe.stream.car;
 
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
@@ -16,6 +17,7 @@ import com.limelight.R;
 import com.limelight.nvstream.av.audio.AudioRenderer;
 import com.limelight.nvstream.av.video.VideoDecoderRenderer;
 
+import java.util.List;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.Map;
@@ -465,11 +467,28 @@ public final class CarLink {
                 n == null ? 0 : n.pictures);
     }
 
+    /** Android can also start a second process of the app, for example for a widget. It has no car. */
+    private static boolean mainProcess(Context context) {
+        ActivityManager manager = context.getSystemService(ActivityManager.class);
+        List<ActivityManager.RunningAppProcessInfo> all = manager.getRunningAppProcesses();
+        if (all != null) {
+            for (ActivityManager.RunningAppProcessInfo one : all) {
+                if (one.pid == android.os.Process.myPid()) {
+                    return context.getPackageName().equals(one.processName);
+                }
+            }
+        }
+        return true;
+    }
+
     /**
      * Starts the link when a screen of the app comes to the front and the switch is on (Android starts no
      * foreground service from the background), and shows the question "Allow the car?" on the screen in front.
      */
     public static void install(Application application) {
+        if (!mainProcess(application)) {
+            return;
+        }
         Install.start(application);
         application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             private final Handler handler = new Handler(Looper.getMainLooper());

@@ -1,0 +1,32 @@
+why = "The stream is on the screen of the car: a dark phone or another app on top does not end or mute it."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/Game.java'
+in = 'void onStop('
+find = 'endPlayingWhilePaused();'
+after = 'if (CarOutput.stopped(this)) return;'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameLifecycle.java'
+in = 'void maybeAutoSuspendForSleep('
+find = 'if (game.sleepSuspendAttempted) return;'
+after = 'if (CarOutput.keeps(game)) return;'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameLifecycle.java'
+find = 'game.prefConfig.muteOnFocusLoss'
+put = 'game.prefConfig.muteOnFocusLoss && !CarOutput.keeps(game)'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameLifecycle.java'
+in = 'void onResume()'
+find = 'game.foreground = true;'
+after = 'CarOutput.resumed();'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameConnection.java'
+in = 'void destroyVideoSurface()'
+find = 'game.videoOutput.updatePlaybackState();'
+after = '''
+// NordJar: the picture goes to the car without this surface.
+if (CarOutput.keeps(game)) return;'''

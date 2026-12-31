@@ -1,0 +1,46 @@
+why = "With a real controller connected, the one that was used last vibrates: it or the phone."
+lose = "With a real controller connected, the phone does not vibrate for the on-screen controller."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerRumbleRouter.java'
+in = 'void rumble('
+find = 'for ($A : handler.inputDeviceContexts.values())'
+before = '''
+// NordJar: the on-screen controller and a real one can both be player 1.
+CarPad.Turn car = handler.carPad.turn(controllerNumber);'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerRumbleRouter.java'
+in = 'void rumble('
+find = 'deviceContext.lowFreqMotor = $A; deviceContext.highFreqMotor = $B;'
+put = '''
+deviceContext.lowFreqMotor = car.real($A);
+                deviceContext.highFreqMotor = car.real($B);'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerRumbleRouter.java'
+in = 'void rumble('
+find = 'pad.rumble(feel($A), feel($B));'
+put = 'pad.rumble(feel(car.real($A)), feel(car.real($B)));'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerRumbleRouter.java'
+in = 'void rumble('
+find = 'int route = NightjarInputJni.rumbleDeviceVibratorRoute($A);'
+before = '''
+if (car.leaves(foundMatchingDevice)) {
+    clearStandardDeviceRumble();
+    if (handler.deviceVibrator != null && !steamDeviceActive) handler.deviceVibrator.cancel();
+}'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerRumbleRouter.java'
+in = 'void rumble('
+find = 'foundMatchingDevice, $V,'
+put = 'car.found(foundMatchingDevice), $V,'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerRumbleRouter.java'
+in = 'void rumble('
+find = 'if (route == 1) {'
+after = 'car.phone(rumbleSingleOut[0] != 0);'

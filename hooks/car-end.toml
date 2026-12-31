@@ -1,0 +1,34 @@
+why = "The end of a stream stops the car, and a stream that the PC ended early starts again."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameConnection.java'
+in = 'void stopConnection()'
+start = 'CarOutput.ended(game);'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameConnection.java'
+in = 'void stageFailed('
+start = '''
+CarOutput.failed(game, errorCode);
+CarOutput.ended(game);'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameConnection.java'
+in = 'void connectionTerminated('
+find = 'game.runOnUiThread(this::endPlayback);'
+after = 'game.runOnUiThread(() -> CarOutput.terminated(game, reportedErrorCode));'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameRecovery.java'
+in = 'class GameRecovery'
+end = '''
+
+/** NordJar: a stream that the PC ended early is started again; it may launch the app, not only resume. */
+void startAgain(String connectingText) {
+    startReconnect(false, createReconnectIntent(false), false, connectingText);
+}'''
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameTerminationFlow.java'
+find = 'if (keepRecoveryMediaFailure) $A;'
+before = 'if (CarOutput.again(game, errorCode, exitRequested)) return;'

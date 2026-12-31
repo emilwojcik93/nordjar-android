@@ -16,6 +16,7 @@ import com.limelight.nvstream.http.FecChoice;
 import com.limelight.nvstream.http.HostCapabilities;
 import com.limelight.nvstream.input.MouseButtonPacket;
 import com.limelight.nvstream.jni.MoonBridge;
+import com.limelight.preferences.CarSettingRules;
 import com.limelight.preferences.PreferenceConfiguration;
 import com.limelight.preferences.StreamScreen;
 import com.limelight.utils.NetworkGrace;
@@ -290,6 +291,35 @@ final class CarOutput {
         return true;
     }
 
+    /** In the car, a question that the person answered before answers itself. */
+    static androidx.appcompat.app.AlertDialog answered(Game game, String key, androidx.appcompat.app.AlertDialog dialog) {
+        return onCar(game) ? CarSettingRules.answered(game, key, dialog) : dialog;
+    }
+
+    /** True if an entry of the menu of a stream does nothing with the car. It says why. */
+    static boolean refused(Game game, com.limelight.ui.StreamMenu.Item item) {
+        int reason = onCar(game) ? CarSettingRules.menuReason(item) : 0;
+        if (reason != 0) {
+            Toast.makeText(game, reason, Toast.LENGTH_LONG).show();
+        }
+        return reason != 0;
+    }
+
+    /** The list "Video output", with a line that says which entry is the car. */
+    static void videoOutput(Game game) {
+        if (CarLink.display(game) != null) {
+            game.messages.alert(R.string.car_video_output, Toast.LENGTH_LONG);
+        }
+        game.videoOutput.showVideoOutputDialog();
+    }
+
+    /** The overlay of Nightjar does not show on the car: says where the numbers are. */
+    static void overlayElsewhere(Game game, boolean shown) {
+        if (shown && onCar(game)) {
+            game.messages.alert(R.string.car_overlay_elsewhere, Toast.LENGTH_LONG);
+        }
+    }
+
     /** True while an on-screen controller or a keyboard (of the phone, of a PC, or its overlay) is up. */
     static boolean controlsUp(Game game) {
         return game.onscreenControlsShown() || game.keyboardInput != null
@@ -484,6 +514,11 @@ final class CarOutput {
         game.getIntent().putExtra(EXTRA_DECLINED, !CarLink.isCar(display));
     }
 
+    /** The same, for the id of the chosen display. */
+    static void chosen(Game game, int displayId) {
+        chosen(game, game.getSystemService(android.hardware.display.DisplayManager.class).getDisplay(displayId));
+    }
+
     /**
      * The size of a display, as Display.getRealSize gives it. For the car it is taken from the display's mode:
      * the stream screen asks for landscape, and on a phone held upright Android then turns what getRealSize
@@ -563,7 +598,7 @@ final class CarOutput {
     static void wantsPad(Game game, boolean on) {
         game.getIntent().putExtra(EXTRA_PAD, on);
         if (game.controllerHandler != null) {
-            game.controllerHandler.onscreenPadTaken(on);
+            game.controllerHandler.carPad.taken(on);
         }
     }
 

@@ -1,0 +1,8 @@
+why = "Our Gradle script adds our manifest, resources, identity and build settings."
+
+[[edit]]
+file = 'app/build.gradle'
+end = '''
+
+// NordJar
+apply from: 'nordjar.gradle''''

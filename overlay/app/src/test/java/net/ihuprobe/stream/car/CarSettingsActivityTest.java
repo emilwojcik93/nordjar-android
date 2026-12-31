@@ -190,6 +190,21 @@ public class CarSettingsActivityTest {
     }
 
     @Test
+    public void anotherAddressOfTheServerDeletesTheToken() {
+        settings.preferences().edit().putString("remoteLogServer", "logs.example.com")
+                .putString("remoteLogToken", "old-secret-1234").apply();
+        CarSettingsActivity a = screen();
+        for (String[] step : new String[][] {{"https://logs.example.com/", "old-secret-1234"}, {"other.example.com", ""}}) {
+            a.findViewById(R.id.car_log_server).performClick();
+            AlertDialog ask = dialog();
+            ((android.widget.EditText) ask.findViewById(R.id.car_log_field)).setText(step[0]);
+            ask.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle();
+            assertEquals(step[1], settings.remoteLogToken());
+        }
+    }
+
+    @Test
     public void theTokenNeverAppearsInATextOfTheScreen() {
         settings.preferences().edit().putString("remoteLogToken", "old-secret-1234").apply();
         CarSettingsActivity a = screen();

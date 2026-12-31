@@ -1,0 +1,12 @@
+why = "The menu of a stream says why an entry does nothing with the car, and which output is the car."
+lose = "The menu of a stream does not say what does nothing while the picture is on the car."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMenuActions.java'
+in = 'boolean switchInPlace('
+start = 'if (CarOutput.refused(game, item)) return true;'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMenuActions.java'
+find = 'case VIDEO_OUTPUT: action = game.videoOutput::showVideoOutputDialog;'
+put = 'case VIDEO_OUTPUT: action = () -> CarOutput.videoOutput(game);'

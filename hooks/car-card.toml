@@ -1,0 +1,27 @@
+why = "The start pages show the card of the car."
+lose = "The start pages have no card of the car."
+
+[[edit]]
+file = 'app/src/main/res/layout/activity_console_home.xml'
+find = '</com.limelight.ui.ShellFrame>'
+before = '''
+<!-- NordJar -->
+<net.ihuprobe.stream.car.CarCard android:layout_width="280dp" android:layout_height="wrap_content"
+    android:id="@id/car_card_home"
+    android:layout_gravity="bottom|end" android:layout_marginEnd="16dp" android:layout_marginBottom="104dp" />'''
+
+[[edit]]
+file = 'app/src/main/res/layout/activity_pc_view.xml'
+find = '</LinearLayout> <com.limelight.ui.WrapRow android:id="@+id/first_run_found"'
+before = '''
+    <!-- NordJar -->
+    <net.ihuprobe.stream.car.CarCard android:id="@id/car_card_first_run" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_m" />'''
+
+[[edit]]
+file = 'app/src/main/res/layout/activity_pc_view.xml'
+find = '<include layout="@layout/view_stream_tip"'
+before = '''
+<!-- NordJar -->
+<net.ihuprobe.stream.car.CarCard android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/space_m" />'''

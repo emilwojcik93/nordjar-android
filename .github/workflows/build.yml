@@ -8,7 +8,7 @@ on:
   workflow_call:
     inputs:
       nightjar_tag:
-        description: "Move the patches to this release of Nightjar before the build (nightjar.yml)"
+        description: "Move our changes to this release of Nightjar before the build (nightjar.yml)"
         type: string
   workflow_dispatch:
 permissions:
@@ -28,7 +28,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - name: Patches on the new Nightjar
+      - name: Our changes on the new Nightjar
         if: inputs.nightjar_tag
         env:
           TAG: ${{ inputs.nightjar_tag }}
@@ -39,16 +39,14 @@ jobs:
         if: inputs.nightjar_tag
         with:
           name: nightjar-source
-          path: |
-            ci/nightjar.version
-            patches/*.patch
+          path: ci/nightjar.version
           if-no-files-found: error
           retention-days: 14
       - name: Tests
         shell: bash
         run: |
-          { sh tests/update.sh && sh tests/run.sh && sh tests/run-ui.sh && sh tests/run-log.sh; } 2>&1 | tee -a "$RUNNER_TEMP/test.log"
-      # Rust, the compiled Rust crates of others and the Gradle downloads.
+          { python3 tests/test_weave.py && sh tests/update.sh && sh tests/run.sh && sh tests/run-ui.sh && sh tests/run-log.sh; } 2>&1 | tee -a "$RUNNER_TEMP/test.log"
+      # Rust, the compiled Rust crates of others, the Gradle downloads and the Android jar of the tests.
       # A release (tag) is built without a cache. A run with a new Nightjar does not write the cache: that code must not reach a later build through it.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: ${{ !inputs.nightjar_tag && !startsWith(github.ref, 'refs/tags/') }}
@@ -58,6 +56,7 @@ jobs:
             ~/.cache/ihu-build/android/cargo
             ~/.cache/ihu-build/android/gradle/caches/modules-2
             ~/.cache/ihu-build/android/gradle/wrapper
+            ~/.m2/repository/org/robolectric
           key: tools-${{ hashFiles('ci/tools.sh', 'ci/nightjar.version') }}
       - name: Tools
         run: ci/tools.sh >> "$GITHUB_ENV"
@@ -88,5 +87,6 @@ jobs:
           path: |
             dist/*.apk
             dist/*-symbols.zip
+            dist/apply-report.md
           if-no-files-found: error
           retention-days: 14

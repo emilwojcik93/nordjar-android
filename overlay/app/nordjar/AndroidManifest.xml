@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later. NordJar: added to the manifest of Nightjar. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- The car link runs in a connectedDevice service in each build. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- The app never installs a package. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <application>
+        <!-- The link to the car. -->
+        <service android:name="net.ihuprobe.stream.car.CarService" android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+        <activity android:name="net.ihuprobe.stream.car.CarSettingsActivity" android:exported="false"
+            android:resizeableActivity="true" />
+        <activity android:name="net.ihuprobe.stream.car.DelayActivity" android:exported="false"
+            android:screenOrientation="portrait" />
+        <activity android:name="net.ihuprobe.stream.car.SupportedActivity" android:exported="false"
+            android:resizeableActivity="true" />
+    </application>
+</manifest>

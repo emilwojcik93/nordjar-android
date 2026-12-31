@@ -1,0 +1,33 @@
+why = "A click of a view does not end the vibration of the game on the phone."
+lose = "A click on the screen of the phone can end the vibration of the game."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerRumbleRouter.java'
+find = 'standardDeviceRumbleActive = $V;'
+after = 'com.limelight.ui.CarHaptics.gameRumble = standardDeviceRumbleActive;'
+count = 'all'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerContextLifecycle.java'
+find = 'handler.deviceVibrator.cancel();'
+before = 'com.limelight.ui.CarHaptics.gameRumble = false;'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/ControllerSlotRouter.java'
+find = 'handler.deviceVibrator.cancel();'
+before = 'com.limelight.ui.CarHaptics.gameRumble = false;'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/ui/Haptics.java'
+in = 'void perform('
+start = 'if (com.limelight.ui.CarHaptics.gameRumble) return;'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/ui/Haptics.java'
+in = 'void performStyle(View view, PadHapticStyle style, Kind'
+start = 'if (com.limelight.ui.CarHaptics.gameRumble) return;'
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/input/pad/PadControlView.java'
+in = 'void feedback('
+start = 'if (com.limelight.ui.CarHaptics.gameRumble) return;'

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// NordJar: the identity of the app. The last line of app/build.gradle applies this file, so that no patch touches
-// the version lines of Nightjar. Those lines change with each of its releases.
+// NordJar: what the build system can do for us. ci/apply.sh adds "apply from" for this file at the end of
+// app/build.gradle. No line of the files of Nightjar changes for the things here.
 android.defaultConfig {
     // The first line of each log names the commit of NordJar.
     buildConfigField "String", "BUILD_COMMIT", "\"${project.findProperty('appBuild') ?: 'unknown'}\""
@@ -18,5 +18,48 @@ android.defaultConfig {
         versionCode = (major * 10000 + minor * 100 + patch) * 10000 + versionCode
         // Only our version: Obtainium compares it with the tag of the release.
         versionName = ours
+    }
+}
+
+// English only.
+android.androidResources.localeFilters.clear()
+android.androidResources.localeFilters.add('en')
+
+// The name of the search index is the one of our app id.
+if (project.hasProperty('appId')) {
+    android.buildTypes.release.resValue "string", "game_search_authority", "games.${project.property('appId')}"
+}
+
+// Two checks of Nightjar do not concern us. We sign a private build with a debug key, and the release workflow checks
+// the certificate. Our car link declares a permission that a store build of Nightjar must not have. Our manifest
+// removes the permission to install packages in each build.
+tasks.matching { it.name == 'verifyReleaseSigning' || it.name ==~ /verify\w*InstallPermission/ }.configureEach {
+    enabled = false
+}
+
+androidComponents {
+    // The car link needs this permission. A change of Nightjar must not take it from the release without a word.
+    onVariants(selector().withBuildType('release')) { variant ->
+        // A script that another script applies does not see the classes of the Android plugin by their names.
+        def manifest = androidComponents.getClass().classLoader
+                .loadClass('com.android.build.api.artifact.SingleArtifact$MERGED_MANIFEST').getField('INSTANCE').get(null)
+        def merged = variant.artifacts.get(manifest)
+        def check = tasks.register('checkNordJarManifest') {
+            inputs.file(merged)
+            doLast {
+                def permissions = new groovy.xml.XmlSlurper(false, false).parse(merged.get().asFile).'uses-permission'
+                if (!permissions.any { it.'@android:name'.text() == 'android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE' }) {
+                    throw new GradleException('The release has no permission for the service of the car link.')
+                }
+            }
+        }
+        tasks.matching { it.name == 'assembleRelease' }.configureEach { dependsOn check }
+    }
+    onVariants(selector().all()) { variant ->
+        variant.sources.manifests.addStaticManifestFile('nordjar/AndroidManifest.xml')
+        if (variant.buildType == 'debug') {
+            variant.sources.manifests.addStaticManifestFile('nordjar/debug/AndroidManifest.xml')
+        }
+        variant.sources.res?.addStaticSourceDirectory('nordjar/res')
     }
 }

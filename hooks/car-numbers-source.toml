@@ -1,0 +1,17 @@
+why = "The numbers of the stream for the car need the counts of the video decoder."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/binding/video/MediaCodecDecoderRenderer.java'
+in = 'class MediaCodecDecoderRenderer'
+end = '''
+
+/** NordJar: of the whole stream {lost frames, host time sum in tenths of a ms, frames that told it, decode time sum
+ * in ms, frames received}, or null. */
+public long[] carCounts() {
+    VideoStats all = globalVideoStats, now = activeWindowVideoStats;
+    if (all == null || now == null) return null;
+    return new long[] {all.framesLost + now.framesLost,
+            all.totalHostProcessingLatency + now.totalHostProcessingLatency,
+            all.framesWithHostProcessingLatency + now.framesWithHostProcessingLatency,
+            all.decoderTimeMs + now.decoderTimeMs, all.totalFramesReceived + now.totalFramesReceived};
+}'''
