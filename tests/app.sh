@@ -21,7 +21,9 @@ trap 'rm -rf "$t"' EXIT
 for try in 1 2 3; do
     { app_tests && echo good > "$t/good"; } 2>&1 | tee "$t/log"
     [ ! -f "$t/good" ] || exit 0
-    grep -q 'MavenArtifactFetcher\|classMethod FAILED' "$t/log" && grep -q 'java.io.IOException\|UnknownHost\|SocketTimeout' "$t/log" || break
+    # Gradle names a download that the server refuses (429: too many requests) "Could not GET".
+    grep -q 'Could not GET' "$t/log" ||
+        { grep -q 'MavenArtifactFetcher\|classMethod FAILED' "$t/log" && grep -q 'java.io.IOException\|UnknownHost\|SocketTimeout' "$t/log"; } || break
     echo "the download of a test file failed; try $try of 3" >&2
     sleep 30
 done
