@@ -46,7 +46,7 @@ The switch "While driving" in the car settings is off. If you switch it on, the 
 
 Keep NordJar in front on the phone. Android gives a controller, a keyboard and a mouse only to the app in front.
 
-The phone is the touchpad. The button "Pad" shows the on-screen controller, "Keyboard" shows the keyboard and "Menu" opens the menu of the stream.
+The phone is the touchpad. The button "Controller" shows the on-screen controller, "Keyboard" shows the keyboard and "Menu" opens the menu of the stream.
 
 Tap the card "Car" (not the switch) to open all settings of the car. "Test picture and sound" needs no computer.
 
