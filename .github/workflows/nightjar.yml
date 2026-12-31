@@ -44,8 +44,8 @@ jobs:
           # The name of a release comes from another project: it is data.
           [[ $tag =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected tag"; exit 1; }
           # An open issue for this release and this state of our repository: the same result would come again.
-          if gh issue list --repo "$GITHUB_REPOSITORY" --author app/github-actions --state open --limit 500 --json title,body \
-              | jq -e --arg m "Nightjar $tag, NordJar commit $GITHUB_SHA" 'any(.[]; .body | contains($m))' > /dev/null; then
+          if gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json author,body \
+              | jq -e --arg m "Nightjar $tag, NordJar commit $GITHUB_SHA" 'any(.[] | select(.author.is_bot and (.author.login | endswith("github-actions"))); .body | contains($m))' > /dev/null; then
               exit 0
           fi
           printf 'tag=%s\nstate=%s\n' "$tag" "$state" >> "$GITHUB_OUTPUT"
@@ -174,8 +174,8 @@ jobs:
         run: |
           title="New release of Nightjar"
           # Only an issue that this workflow made: a person can open one with the same title.
-          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --author app/github-actions --state open --limit 500 \
-              --json number,title | jq -r --arg t "$title" 'map(select(.title == $t)) | .[0].number // empty')
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 500 --json author,number,title \
+              | jq -r --arg t "$title" 'map(select(.author.is_bot and (.author.login | endswith("github-actions"))) | select(.title == $t)) | .[0].number // empty')
           if [ "$BROKEN" != true ] && [ -z "$MISSING" ]; then
               if [ "$GOOD" = true ] && [ -n "$number" ]; then
                   gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment "It works now."
