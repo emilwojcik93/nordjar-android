@@ -272,6 +272,14 @@ final class CarOutput {
                 | (chosen == PreferenceConfiguration.FormatOption.FORCE_AV1 ? MoonBridge.VIDEO_FORMAT_AV1_MAIN8 : 0);
     }
 
+    /**
+     * The format of the picture for the menu of a stream. The decoder of the phone does not run while the picture goes
+     * straight to the car, and the menu would say "Stream starting" for ever.
+     */
+    static int videoFormat(Game game, int phone) {
+        return phone == 0 && onCar(game) && videoStarted() ? MoonBridge.VIDEO_FORMAT_H264 : phone;
+    }
+
     /** True while the stream of this screen is on the car. */
     static boolean onCar(Game game) {
         return game.externalPresentation != null && CarLink.isCar(game.externalPresentation.getDisplay());

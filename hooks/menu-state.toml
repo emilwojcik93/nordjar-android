@@ -1,0 +1,7 @@
+why = "The menu of a stream says how the stream is while the picture is on the car."
+lose = "The menu of a stream says \"Stream starting\" all the time while the picture is on the car."
+
+[[edit]]
+file = 'app/src/main/java/com/limelight/GameMenuActions.java'
+find = 'options.videoFormat = $PHONE;'
+put = 'options.videoFormat = CarOutput.videoFormat(game, $PHONE);'

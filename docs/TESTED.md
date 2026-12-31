@@ -1,6 +1,12 @@
 # Tried
 
-Version 0.9.1 passed the automatic tests with Nightjar 8.3.0. It was not tried on a phone or in a car.
+## Version 0.9.1
+
+Nightjar 8.3.0. An Android phone on mobile data, a real Rubylight host and `tests/car.py` as the car over `adb forward`. It was not tried in a car.
+
+- The update from 0.9.0 kept the pairing and the settings.
+- The desktop went to the pretend car for 64 seconds at 748x856: no picture lost, none dropped, sound without a gap, 36 to 44 ms to the host, 68 ms at one moment.
+- The stream went on while another app was in front, and it ended with "Leave".
 
 ## Version 0.9.0
 
