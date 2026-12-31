@@ -52,10 +52,12 @@ known='nvstream/http/NvHTTP.java computers/HostActions.java computers/HostFlowRo
 for f in $(grep -rlE '\bBuild\s*\.\s*MODEL\b|import static android\.os\.Build\b' app/src/main/java | sort); do
     name=${f#"$java"/}
     if printf '%s\n' $harmless | grep -qxF "$name"; then continue; fi
-    perl -0777 -pi -e 's/(?<![\w.])(?:android\.os\.)?Build\s*\.\s*MODEL\b/net.ihuprobe.stream.car.Install.clientName()/g' "$f"
-    if grep -qE '\bBuild\s*\.\s*MODEL\b|import static android\.os\.Build\b' "$f"; then
+    if grep -qE 'import static android\.os\.Build\b' "$f"; then
         misfit private-name "$name reads the model of the phone in a form that ci/apply.sh does not know."
-    elif ! printf '%s\n' $known | grep -qxF "$name"; then
+        continue
+    fi
+    perl -0777 -pi -e 's/(?<![\w.])(?:android\.os\.)?Build\s*\.\s*MODEL\b/net.ihuprobe.stream.car.Install.clientName()/g' "$f"
+    if ! printf '%s\n' $known | grep -qxF "$name"; then
         note "A new place reads the phone model and gets the name of this app: $name"
     fi
 done

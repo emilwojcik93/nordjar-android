@@ -83,7 +83,7 @@ links=$t/out/app/src/main/java/com/limelight/utils/Links.java
 has 'source = "https://github.com/emilwojcik93/nordjar-android";' "$links"
 has 'form = "https://github.com/emilwojcik93/nordjar-android/issues/new";' "$links"
 has 'help = "https://github.com/RamazanKara/nightjar/blob/main/docs/";' "$links"
-has '^### note: A new place reads the phone model: New.java$' "$t/report.md"
+has '^### note: A new place reads the phone model and gets the name of this app: New.java$' "$t/report.md"
 ! grep -q CrashCapture "$t/report.md" || fail "a harmless file is in the report"
 ! grep -q theirs "$t/out/$res/drawable/ic_nightjar_foreground.xml" "$t/out/$res/drawable/ic_nightjar_new.xml" || fail "a picture stayed"
 [ ! -e "$t/out/$res/drawable-xhdpi/atv_banner.png" ] && [ -f "$t/out/$res/drawable/atv_banner.xml" ] || fail "banner"
@@ -99,7 +99,12 @@ has '^tag=v1.0.0$' "$t/ours/ci/nightjar.version"
 git -C "$t/upstream" checkout -q v1.0.0
 echo 'String m = Build.MODEL;' > "$t/upstream/app/src/main/java/com/limelight/computers/Invites.java"
 git -C "$t/upstream" add -A; git -C "$t/upstream" commit -qm v1.0.5; git -C "$t/upstream" tag v1.0.5
-fresh; run v1.0.5; is 4 "a file that sends the model of the phone"
+printf 'import static android.os.Build.MODEL;\nString m = MODEL;\n' > "$t/upstream/app/src/main/java/com/limelight/Other.java"
+git -C "$t/upstream" add -A; git -C "$t/upstream" commit -qm v1.0.6; git -C "$t/upstream" tag v1.0.6
+fresh; run v1.0.5; is 0 "a file that sends the model of the phone"
+has 'String m = net.ihuprobe.stream.car.Install.clientName();' "$t/out/app/src/main/java/com/limelight/computers/Invites.java"
+has 'String model = Build.MODEL;' "$t/out/app/src/main/java/com/limelight/utils/CrashCapture.java"
+fresh; run v1.0.6; is 4 "the model of the phone in an unknown form"
 fresh; run v1.0.4; is 4 "a new file of Nightjar"
 has 'overlay/new.txt' "$t/report.md"
 fresh; code=0; sh "$t/ours/ci/update.sh" -d "$t/out" 'v1.0.1-rc.1' > "$t/log" 2>&1 || code=$?; is 1 "a candidate without --any-tag"
