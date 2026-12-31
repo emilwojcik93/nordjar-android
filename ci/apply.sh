@@ -49,10 +49,10 @@ harmless='binding/input/ControllerDeviceClassifier.java binding/video/MediaCodec
  utils/ProblemReport.java'
 known='nvstream/http/NvHTTP.java computers/HostActions.java computers/HostFlowRoutes.java computers/Invites.java
  computers/PrivateNetworks.java computers/WakeRelayService.java'
-for f in $(grep -rlE '\bBuild\s*\.\s*MODEL\b|import static android\.os\.Build\b' app/src/main/java | sort); do
+for f in $(grep -rlE '\bBuild\s*\.\s*MODEL\b|import static android\.os\.Build\.(MODEL|\*)' app/src/main/java | sort); do
     name=${f#"$java"/}
     if printf '%s\n' $harmless | grep -qxF "$name"; then continue; fi
-    if grep -qE 'import static android\.os\.Build\b' "$f"; then
+    if grep -qE 'import static android\.os\.Build\.(MODEL|\*)' "$f"; then
         misfit private-name "$name reads the model of the phone in a form that ci/apply.sh does not know."
         continue
     fi
