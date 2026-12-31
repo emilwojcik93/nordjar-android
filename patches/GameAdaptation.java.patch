@@ -1,0 +1,14 @@
+diff --git a/app/src/main/java/com/limelight/GameAdaptation.java b/app/src/main/java/com/limelight/GameAdaptation.java
+index 14fddd6..9607351 100644
+--- a/app/src/main/java/com/limelight/GameAdaptation.java
++++ b/app/src/main/java/com/limelight/GameAdaptation.java
+@@ -425,7 +425,8 @@ final class GameAdaptation {
+     /** The highest bitrate the stream menu and its dialogs take: the codec's, within {@link #bitrateLimitKbps}. */
+     int mostKbps() {
+         int most = StreamConfiguration.maxBitrateKbps(pyroWave()), limit = bitrateLimitKbps();
+-        return limit > 0 ? Math.min(limit, most) : most;
++        // NordJar: the car's decoder takes 20 Mbit/s at most.
++        return CarOutput.mostKbps(CarOutput.onCar(game), limit > 0 ? Math.min(limit, most) : most);
+     }
+ 
+     // The stream menu's slider settled: as the matching dialog's OK, on whichever path this stream changes its bitrate.

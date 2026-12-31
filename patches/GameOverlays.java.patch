@@ -1,0 +1,44 @@
+diff --git a/app/src/main/java/com/limelight/GameOverlays.java b/app/src/main/java/com/limelight/GameOverlays.java
+index 7ed1532..8b539fc 100644
+--- a/app/src/main/java/com/limelight/GameOverlays.java
++++ b/app/src/main/java/com/limelight/GameOverlays.java
+@@ -196,6 +196,7 @@ final class GameOverlays {
+      * when Video output renders there (nightjar#265), or the activity's own window otherwise.
+      */
+     void bindPerformanceOverlay() {
++        CarNumbers.attach(game);
+         detachPerformanceOverlay();
+         View localScroll = game.findViewById(R.id.performanceOverlayScroll);
+         boolean external = game.externalPresentation != null;
+@@ -426,7 +427,8 @@ final class GameOverlays {
+         perfOverlayVisible = visible;
+         updateDisplayedIntervals();
+         if (game.performanceOverlayScroll != null) {
+-            game.performanceOverlayScroll.setVisibility(visible ? View.VISIBLE : View.GONE);
++            // NordJar: no numbers of this overlay on the car's display (CarNumbers shows them).
++            game.performanceOverlayScroll.setVisibility(visible && !onCar() ? View.VISIBLE : View.GONE);
+         }
+     }
+ 
+@@ -438,6 +440,11 @@ final class GameOverlays {
+                 && hudConfig.hasMetric(PerformanceHudConfig.METRIC_FPS));
+     }
+ 
++    private boolean onCar() {
++        return game.externalPresentation != null
++                && net.ihuprobe.stream.car.CarLink.isCar(game.externalPresentation.getDisplay());
++    }
++
+     void togglePerformanceOverlay() {
+         if (game.app.getRole() == NvApp.Role.INPUT_ONLY) {
+             return;
+@@ -445,6 +452,9 @@ final class GameOverlays {
+         game.prefConfig.enablePerfOverlay = !game.prefConfig.enablePerfOverlay;
+         boolean visibleNow = game.prefConfig.enablePerfOverlay && !game.isHidingOverlays;
+         setPerformanceOverlayVisible(visibleNow);
++        if (visibleNow && onCar()) {
++            game.messages.alert(R.string.car_overlay_elsewhere, android.widget.Toast.LENGTH_LONG);
++        }
+         if (visibleNow) {
+             reapplyCustomOverlayPosition();
+             updatePerformanceOverlay();

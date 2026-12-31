@@ -1,0 +1,23 @@
+diff --git a/app/src/main/res/xml/locales_config.xml b/app/src/main/res/xml/locales_config.xml
+index 1782d6a..8cb8c7c 100644
+--- a/app/src/main/res/xml/locales_config.xml
++++ b/app/src/main/res/xml/locales_config.xml
+@@ -2,18 +2,4 @@
+ <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+     <!-- Don't forget to update arrays.xml when you modify this file! -->
+     <locale android:name="en"/>
+-    <locale android:name="de"/>
+-    <locale android:name="es"/>
+-    <locale android:name="fr"/>
+-    <locale android:name="it"/>
+-    <locale android:name="pl"/>
+-    <locale android:name="pt-BR"/>
+-    <locale android:name="vi"/>
+-    <locale android:name="tr"/>
+-    <locale android:name="ru"/>
+-    <locale android:name="uk"/>
+-    <locale android:name="ja"/>
+-    <locale android:name="ko"/>
+-    <locale android:name="zh-CN"/>
+-    <locale android:name="zh-TW"/>
+ </locale-config>

@@ -1,0 +1,15 @@
+diff --git a/app/src/store/AndroidManifest.xml b/app/src/store/AndroidManifest.xml
+index a28afdb..49e079f 100644
+--- a/app/src/store/AndroidManifest.xml
++++ b/app/src/store/AndroidManifest.xml
+@@ -10,9 +10,7 @@
+ 
+     <!-- The connectedDevice wake relay is GitHub-only (BuildConfig.WAKE_RELAY_HOST): Google Play
+          asks for a manual declaration of every foreground service type. -->
+-    <uses-permission
+-        android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"
+-        tools:node="remove" />
++    <!-- NordJar keeps FOREGROUND_SERVICE_CONNECTED_DEVICE for the car link; it is not a store app. -->
+     <uses-permission
+         android:name="android.permission.RECEIVE_BOOT_COMPLETED"
+         tools:node="remove" />

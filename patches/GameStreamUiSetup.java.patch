@@ -1,0 +1,55 @@
+diff --git a/app/src/main/java/com/limelight/GameStreamUiSetup.java b/app/src/main/java/com/limelight/GameStreamUiSetup.java
+index 1404370..fd415f4 100644
+--- a/app/src/main/java/com/limelight/GameStreamUiSetup.java
++++ b/app/src/main/java/com/limelight/GameStreamUiSetup.java
+@@ -175,6 +175,7 @@ final class GameStreamUiSetup {
+         game.app.setSmallStreamInputOnly(game.getIntent().getBooleanExtra(Game.EXTRA_SMALL_STREAM_INPUT_ONLY, false));
+         HostCapabilities cachedCaps = HostCapabilityCache.load(game, game.getIntent().getStringExtra(Game.EXTRA_PC_UUID));
+         game.app.setHostCapabilities(cachedCaps);
++        CarOutput.choose(game);
+         game.prefConfig = PreferenceConfiguration.readPreferences(
+                 game, game.getIntent().getStringExtra(Game.EXTRA_PC_UUID), cachedCaps,
+                 AppStreamSettings.profileUuid(game.app), AppStreamSettings.profileStableId(game.app),
+@@ -198,6 +199,7 @@ final class GameStreamUiSetup {
+         HdrPolicy.setDebugHlgOnly(BuildConfig.DEBUG, game.prefConfig.debugHdrHlgOnly);
+         game.overlays.showStreamLayers(game.prefConfig, startNetwork == null);
+         game.streamRecovery.restoreSessionBitrate();
++        CarOutput.size(game);
+         game.requestedFrameRate = game.prefConfig.fps;
+         Display streamDisplay = game.videoOutput.getVideoDisplay();
+         game.videoOutput.updateDisplayRefreshConfig(streamDisplay);
+@@ -468,7 +470,7 @@ final class GameStreamUiSetup {
+         boolean smallStream = game.app.isSmallStreamInputOnly();
+         int launchRefreshRateX100 = smallStream ? 0 : game.prefConfig.launchRefreshRateX100;
+         int streamRefreshRate = smallStream ? NightjarPolicyJni.INPUT_ONLY_SMALL_FPS : chosenFrameRate;
+-        StreamConfiguration config = new StreamConfiguration.Builder()
++        StreamConfiguration config = CarOutput.request(game, new StreamConfiguration.Builder()
+                 .setResolution(smallStream ? NightjarPolicyJni.INPUT_ONLY_SMALL_WIDTH : game.prefConfig.width,
+                         smallStream ? NightjarPolicyJni.INPUT_ONLY_SMALL_HEIGHT : game.prefConfig.height)
+                 .setLaunchRefreshRate(smallStream ? NightjarPolicyJni.INPUT_ONLY_SMALL_FPS : game.prefConfig.fps)
+@@ -485,7 +487,7 @@ final class GameStreamUiSetup {
+                         game.getIntent().getLongExtra(GameRecovery.EXTRA_RECOVERY_PACKET_NETWORK, 0))
+                 .setJoinRunning(game.streamRecovery.isJoinRunningStream())
+                 .setAllowIdleSessionEnd(!game.getIntent().getBooleanExtra(Game.EXTRA_RECOVERY_MEDIA_FAILURE, false))
+-                .setNeverReplace(com.limelight.console.OpenPlay.isAutoStart(game.getIntent()))
++                .setNeverReplace(com.limelight.console.OpenPlay.isAutoStart(game.getIntent()) || CarOutput.startedAgain(game))
+                 .setBitrate(smallStream ? NightjarPolicyJni.INPUT_ONLY_SMALL_BITRATE_KBPS : game.prefConfig.bitrate)
+                 .setProbeFirstBitrate(false)
+                 .setAutomaticBitrate(!smallStream && game.prefConfig.automaticBitrate)
+@@ -523,7 +525,7 @@ final class GameStreamUiSetup {
+                 .setColorRange(game.decoderRenderer.getPreferredColorRange())
+                 .setPersistGamepadsAfterDisconnect(!game.prefConfig.multiController)
+                 .setHdrCalibration(smallStream ? null : HdrCalibrationStore.getForCurrentDisplay(game))
+-                .setDisplayLuminance(smallStream ? null : launchLuminanceWithCalibration(game, game.videoOutput.getVideoDisplay()))
++                .setDisplayLuminance(smallStream ? null : launchLuminanceWithCalibration(game, game.videoOutput.getVideoDisplay())))
+                 .build();
+ 
+         game.conn = new NvConnection(
+@@ -541,6 +543,7 @@ final class GameStreamUiSetup {
+         game.conn.setMicrophoneNoticeListener(() -> game.runOnUiThread(game.menuActions::showMicrophoneNotice));
+         game.controllerHandler = new ControllerHandler(game, game.conn, game, game.prefConfig,
+                 ControllerMapLayers.Scope.of(game.getIntent().getStringExtra(Game.EXTRA_PC_UUID), game.app));
++        game.controllerHandler.onscreenPadInUse = () -> CarOutput.padWanted(game);
+         game.controllerHandler.setControllerAddedListener(() -> game.sayControllersOff(1));
+         game.controllerHandler.setPresenceListener(game::setPhysicalControllerConnected);
+         game.physicalControllerConnected = game.controllerHandler.hasExternalControllers();

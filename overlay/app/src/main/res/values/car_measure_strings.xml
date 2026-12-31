@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_measure_title">Delay measurement</string>
+    <string name="car_measure_note">How long picture and sound take to the screen and the speakers of the car</string>
+    <string name="car_measure_how">1. Connect the car and open NordProbe (“Delays with phone”) or NordJar in the car.\n2. Press Start and hold the camera of the phone against the car screen: at one quarter of its height from the top, in the middle from left to right.\n3. The sound of the car must be audible, and the car quiet.\nThe phone buzzes at the end. Do this only in a parked car.</string>
+    <string name="car_measure_why">The camera finds the white flash and the microphone the click. No picture and no sound is saved or sent.</string>
+    <string name="car_measure_start">Start</string>
+    <string name="car_measure_stop">Stop</string>
+    <string name="car_measure_go_on">Go on</string>
+    <string name="car_measure_again">New measurement</string>
+    <string name="car_measure_again_ask">Delete the results of this measurement?</string>
+    <string name="car_measure_apply">Apply in NordJar</string>
+    <string name="car_measure_share">Share the result file</string>
+    <string name="car_measure_hold">Hold the camera against the car screen, a quarter down from the top, centred: %1$d</string>
+    <string name="car_measure_checking">Checking the camera and the microphone…</string>
+    <string name="car_measure_step">Case %1$d of %2$d: %3$s. About %4$d min left.</string>
+    <string name="car_measure_no_switches">The car app has no switches: only the cases without them run.</string>
+    <string name="car_measure_done">Done.</string>
+    <string name="car_measure_stopped">Stopped. “Go on” keeps the finished cases.</string>
+    <string name="car_measure_link">The link to the car is blocked: the pictures do not arrive. Check the USB cable or the hotspot, then press the button again.</string>
+    <string name="car_measure_no_flash">The camera does not see the flash. Hold it against the car screen at one quarter of its height from the top, in the middle from left to right, and check the brightness of the screen.</string>
+    <string name="car_measure_no_click">The microphone does not hear the click. Turn up the volume of the car and make the car quiet.</string>
+    <string name="car_measure_neither">No flash and no click. Is NordProbe or NordJar in front in the car?</string>
+    <string name="car_measure_no_car">No car. Switch the car link on, connect the car and open NordProbe or NordJar in it.</string>
+    <string name="car_measure_busy">A stream or a test runs. End it first.</string>
+    <string name="car_measure_phone">The camera or the microphone of the phone did not open.</string>
+    <string name="car_measure_columns">"  picture  sound    lost gaps case (ms)"</string>
+    <string name="car_measure_lowest">Lowest delay</string>
+    <string name="car_measure_compromise">Delay and sharpness</string>
+    <string name="car_measure_films">Films</string>
+    <string name="car_measure_none">No case is good enough for a recommendation.</string>
+    <string name="car_measure_best_sound">Lowest sound delay without gaps: %1$s ms (buffers %2$s).</string>
+    <string name="car_measure_honest">These numbers are the way from the phone to the screen and the speakers of the car. The time of the computer and of the internet is not in them: the statistics of a game show it (host, network).</string>
+    <string name="car_measure_limits">The app has 30 or 60 pictures a second and at most 20 Mb/s.</string>
+    <string name="car_measure_not_applied">The app has no setting for all of this case: %1$s.</string>
+    <string name="car_measure_auto">automatic</string>
+    <string name="car_measure_applied">Saved in the settings of the car.</string>
+</resources>

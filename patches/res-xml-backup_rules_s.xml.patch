@@ -1,0 +1,25 @@
+diff --git a/app/src/main/res/xml/backup_rules_s.xml b/app/src/main/res/xml/backup_rules_s.xml
+index d7e40ad..b9ed04a 100644
+--- a/app/src/main/res/xml/backup_rules_s.xml
++++ b/app/src/main/res/xml/backup_rules_s.xml
+@@ -22,6 +22,10 @@
+     <!-- Synced per-PC profiles/layouts caches and WebView cookies/state are this device's own. -->
+     <exclude domain="file" path="hub_sync/"/>
+     <exclude domain="file" path="app_webview/"/>
++    <!-- NordJar: the log files stay on the phone. -->
++    <exclude domain="file" path="crash.txt"/>
++    <exclude domain="external" path="nordjar.log"/>
++    <exclude domain="external" path="nordjar-previous.log"/>
+   </cloud-backup>
+   <device-transfer>
+     <exclude domain="sharedpref" path="."/>
+@@ -43,5 +47,9 @@
+     <exclude domain="file" path="wake-relay.lock"/>
+     <exclude domain="file" path="hub_sync/"/>
+     <exclude domain="file" path="app_webview/"/>
++    <!-- NordJar: the log files stay on the phone. -->
++    <exclude domain="file" path="crash.txt"/>
++    <exclude domain="external" path="nordjar.log"/>
++    <exclude domain="external" path="nordjar-previous.log"/>
+   </device-transfer>
+ </data-extraction-rules>

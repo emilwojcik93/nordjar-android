@@ -1,0 +1,20 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 373fbd0..facc922 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -624,6 +624,15 @@
+                 android:name="android.appwidget.provider"
+                 android:resource="@xml/pc_widget_info" />
+         </receiver>
++        <!-- NordJar: the link to the car. -->
++        <service android:name="net.ihuprobe.stream.car.CarService" android:exported="false"
++            android:foregroundServiceType="connectedDevice" />
++        <activity android:name="net.ihuprobe.stream.car.CarSettingsActivity" android:exported="false"
++            android:resizeableActivity="true" />
++        <activity android:name="net.ihuprobe.stream.car.DelayActivity" android:exported="false"
++            android:screenOrientation="portrait" />
++        <activity android:name="net.ihuprobe.stream.car.SupportedActivity" android:exported="false"
++            android:resizeableActivity="true" />
+     </application>
+ 
+ </manifest>

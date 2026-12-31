@@ -1,0 +1,13 @@
+diff --git a/app/src/main/java/com/limelight/computers/HostFlowRoutes.java b/app/src/main/java/com/limelight/computers/HostFlowRoutes.java
+index 31be5d1..397afc0 100644
+--- a/app/src/main/java/com/limelight/computers/HostFlowRoutes.java
++++ b/app/src/main/java/com/limelight/computers/HostFlowRoutes.java
+@@ -66,7 +66,7 @@ final class HostFlowRoutes {
+     }
+ 
+     private static String pairingDeviceName() {
+-        return Build.MODEL != null && !Build.MODEL.isEmpty() ? Build.MODEL : "Nightjar";
++        return net.ihuprobe.stream.car.Install.clientName(); // NordJar
+     }
+ 
+     /** Name the model in the UI only when the unchanged request label is readable. */

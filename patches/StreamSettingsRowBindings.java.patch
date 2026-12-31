@@ -1,0 +1,28 @@
+diff --git a/app/src/main/java/com/limelight/preferences/StreamSettingsRowBindings.java b/app/src/main/java/com/limelight/preferences/StreamSettingsRowBindings.java
+index 29523b8..00f8856 100644
+--- a/app/src/main/java/com/limelight/preferences/StreamSettingsRowBindings.java
++++ b/app/src/main/java/com/limelight/preferences/StreamSettingsRowBindings.java
+@@ -344,12 +344,12 @@ final class StreamSettingsRowBindings {
+         });
+     }
+ 
+-    private static final String SOURCE_URL = "https://github.com/RamazanKara/nightjar";
++    private static final String SOURCE_URL = "https://github.com/emilwojcik93/nordjar-android"; // NordJar: its source
+     private static final String SUPPORT_URL = "https://buymeacoffee.com/RamazanKara";
+ 
+     private static void showAbout(Activity activity) {
+         AlertDialog about = new NavigationDialogBuilder(activity).setTitle(R.string.title_about)
+-                .setMessage(activity.getString(R.string.summary_about, BuildConfig.VERSION_NAME) + "\n\n"
++                .setMessage(activity.getString(R.string.summary_about, BuildConfig.VERSION_NAME + " · Nightjar " + BuildConfig.NIGHTJAR_VERSION) + "\n\n"
+                         + activity.getString(R.string.game_info_credits))
+                 .setPositiveButton(android.R.string.ok, null)
+                 .setNegativeButton(R.string.settings_support_development, (dialog, which) ->
+@@ -567,7 +567,7 @@ final class StreamSettingsRowBindings {
+                 return true;
+             });
+         }
+-        fragment.findPreference("about_app").setSummary(fragment.getString(R.string.settings_version, BuildConfig.VERSION_NAME));
++        fragment.findPreference("about_app").setSummary(fragment.getString(R.string.settings_version, BuildConfig.VERSION_NAME + " · Nightjar " + BuildConfig.NIGHTJAR_VERSION));
+         fragment.findPreference("about_app").setOnPreferenceClickListener(preference -> {
+             showAbout(fragment.getActivity());
+             return true;

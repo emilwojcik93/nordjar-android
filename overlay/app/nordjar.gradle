@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// NordJar: the identity of the app. The last line of app/build.gradle applies this file, so that no patch touches
+// the version lines of Nightjar. Those lines change with each of its releases.
+android.defaultConfig {
+    // The first line of each log names the commit of NordJar.
+    buildConfigField "String", "BUILD_COMMIT", "\"${project.findProperty('appBuild') ?: 'unknown'}\""
+    // The page about the app shows the version of Nightjar.
+    buildConfigField "String", "NIGHTJAR_VERSION", "\"${versionName}\""
+    if (project.hasProperty('appId')) {
+        applicationId = project.property('appId')
+    }
+    if (project.hasProperty('appVersion')) {
+        // versionCode = (major * 10000 + minor * 100 + patch) * 10000 + versionCode of Nightjar.
+        // It grows with our version and with each release of Nightjar.
+        def ours = project.property('appVersion').toString()
+        def (major, minor, patch) = ours.tokenize('.')*.toInteger()
+        assert minor < 100 && patch < 100 && versionCode < 10000
+        versionCode = (major * 10000 + minor * 100 + patch) * 10000 + versionCode
+        // Only our version: Obtainium compares it with the tag of the release.
+        versionName = ours
+    }
+}

@@ -1,0 +1,34 @@
+diff --git a/app/src/main/java/com/limelight/ui/Haptics.java b/app/src/main/java/com/limelight/ui/Haptics.java
+index 3f5fbb2..b074355 100644
+--- a/app/src/main/java/com/limelight/ui/Haptics.java
++++ b/app/src/main/java/com/limelight/ui/Haptics.java
+@@ -52,6 +52,12 @@ public final class Haptics {
+         TOGGLE_OFF
+     }
+ 
++    /**
++     * The phone vibrates for the game now. Android ends that vibration when a view plays its click, and the PC sends
++     * only changes, so the game's vibration would be gone. No view makes a click meanwhile.
++     */
++    public static volatile boolean gameRumble;
++
+     private Haptics() {
+     }
+ 
+@@ -202,6 +208,7 @@ public final class Haptics {
+     }
+ 
+     public static void perform(View view, Kind kind) {
++        if (gameRumble) return;
+         view.performHapticFeedback(constant(kind, Build.VERSION.SDK_INT));
+     }
+ 
+@@ -218,7 +225,7 @@ public final class Haptics {
+     /** Same as {@link #performStyle(View, PadHapticStyle)}, choosing {@code fallbackKind} when inheriting. */
+     @SuppressLint({"InlinedApi", "MissingPermission"}) // Manifest declares VIBRATE; wrapped defensively.
+     public static void performStyle(View view, PadHapticStyle style, Kind fallbackKind) {
+-        if (view == null) return;
++        if (view == null || gameRumble) return;
+         PadHapticStyle s = style == null ? PadHapticStyle.INHERIT : style;
+         if (s.mode == PadHapticStyle.Mode.OFF) return;
+         if (s.mode == PadHapticStyle.Mode.INHERIT) {

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_log_incomplete">Enter the server name and the token</string>
+    <string name="car_log_waiting">Waiting for the first line to be sent</string>
+    <string name="car_log_sent_now">Sent %1$s, just now</string>
+    <string name="car_log_sent">Sent %1$s, %2$d min ago</string>
+    <string name="car_log_bad_token">The server does not accept the token</string>
+    <string name="car_log_bad_cert">The certificate of the server is not good</string>
+    <string name="car_log_no_network">No network, %1$s waiting</string>
+    <string name="car_log_no_server">The server does not answer, %1$s waiting</string>
+    <string name="car_log_server_error">The server answers with error %1$d, %2$s waiting</string>
+    <string name="car_log_check_ok">It works</string>
+    <string name="car_log_check_no_network">No network</string>
+    <string name="car_log_check_no_server">There is no such server, or it is not a log server</string>
+    <string name="car_dev_detail">Detailed log</string>
+    <string name="car_dev_detail_note">More lines with numbers, in the phone and in the car.</string>
+    <string name="car_dev_copy">Copy log</string>
+    <string name="car_dev_copy_note">The last two runs of this app, to the clipboard</string>
+</resources>

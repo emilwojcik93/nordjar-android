@@ -1,0 +1,12 @@
+diff --git a/app/src/main/java/com/limelight/Game.java b/app/src/main/java/com/limelight/Game.java
+index a94c45d..85f192c 100644
+--- a/app/src/main/java/com/limelight/Game.java
++++ b/app/src/main/java/com/limelight/Game.java
+@@ -692,6 +692,7 @@ public class Game extends Activity implements SurfaceHolder.Callback, TextureVie
+         super.onStop();
+         com.limelight.ui.UiSoundscape.releaseForStream(this);
+         endPlayingWhilePaused();
++        if (CarOutput.stopped(this)) return;
+         if (background.onStop()) return;
+         // Home, or the screen going off; a finishing screen has been through finish or is handing off.
+         if (!isFinishing() && !isChangingConfigurations()) streamConnection.playerLeft();

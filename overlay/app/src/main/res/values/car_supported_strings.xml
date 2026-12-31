@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="car_supported_title">Available here</string>
+    <string name="car_supported_note">Each technique: is it here, and how to set it</string>
+    <string name="car_supported_delay_note">The delay test measures the way from the phone to the car, not the mobile network.</string>
+    <string name="car_supported_set">Use recommended</string>
+    <string name="car_supported_here">Available here</string>
+    <string name="car_supported_not">Not on this computer or in this car</string>
+    <string name="car_supported_unknown">Not known until a computer (or the car) is connected</string>
+    <string name="car_supported_now">Now: %1$s · recommended: %2$s</string>
+    <string name="car_supported_on">on</string>
+    <string name="car_supported_off">off</string>
+    <string name="car_supported_host">as the computer has it</string>
+    <string name="car_size_exact">one dot for one dot</string>
+    <string name="car_size_percent">%1$d%%</string>
+    <string name="car_measure_encoder">The encoder of the phone does not work: no case can be measured.</string>
+    <string name="car_measure_rate_kept">\nBit rate: stays as it is (%1$s). The test tries the way to the car, not the mobile network.</string>
+    <string name="car_delay_even">With "Even pictures" the car does not use it: the sound goes with the picture.</string>
+    <string-array name="car_supported_items">
+        <item>Picture size|How many points the picture of the game has; its shape always fits the car screen.</item>
+        <item>Pictures a second|How many pictures a second the computer makes; a car shows about 30 at most in its full window.</item>
+        <item>Bit rate|The most data a second; \"automatic\" takes at most 6 Mb/s on mobile data.</item>
+        <item>Less data on a bad network|The computer lowers the bit rate when the network cannot keep up; the size stays.</item>
+        <item>Error correction|Extra data repairs lost packets; \"automatic\" takes as much as is needed.</item>
+        <item>Patience in a network gap|The stream waits this long before it ends.</item>
+        <item>Change of network without a break|The stream moves to the new address of the phone (onto mobile data: a setting of Nightjar).</item>
+        <item>Even pictures|The car holds each picture a little longer: motion is even, the delay grows by 50 ms.</item>
+        <item>Render scale of the computer|A larger picture made smaller gives sharper text and costs the graphics card; needs a virtual display.</item>
+        <item>RTX Video of the computer|An NVIDIA card sharpens the picture and adds delay.</item>
+        <item>Frame generation|It is set in the game; at 30 pictures a second it is of no use.</item>
+        <item>Sound|The car plays stereo.</item>
+        <item>H.264, 8 bit|Fixed: the decoder of the car screen takes no other picture.</item>
+        <item>HDR off|Fixed: the car screen does not show it.</item>
+        <item>Sound delay|The sound that may wait in the car: more means fewer gaps, less means less delay.</item>
+    </string-array>
+</resources>

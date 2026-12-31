@@ -1,0 +1,49 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index b794420..84b48d2 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -640,7 +640,7 @@ android {
+     }
+ 
+     androidResources {
+-        localeFilters += ['en', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pl', 'pt-rBR', 'ru', 'tr', 'uk', 'vi', 'zh-rCN', 'zh-rTW']
++        localeFilters += ['en'] // NordJar: English only
+         noCompress += ['wav']
+     }
+ 
+@@ -818,7 +818,7 @@ android {
+         }
+         release {
+             resValue "string", "app_label", brandName
+-            resValue "string", "game_search_authority", "games.com.butterpollo.client"
++            resValue "string", "game_search_authority", "games.${project.findProperty("appId") ?: "com.butterpollo.client"}"
+ 
+             minifyEnabled true
+             // Leaves out what Material and AppCompat bring for widgets this app doesn't have.
+@@ -927,7 +927,9 @@ def verifyReleaseSigning = tasks.register('verifyReleaseSigning') {
+         }
+         def keyStore = java.security.KeyStore.getInstance(releaseStoreFile, releaseSigning.storePassword.toCharArray())
+         def certificate = keyStore.getCertificate(releaseSigning.keyAlias)
+-        if (certificate == null || certificate.subjectX500Principal.name.contains('CN=Android Debug')) {
++        // NordJar is a private build, signed with a debug key: -PallowDebugKey.
++        if (certificate == null || !project.hasProperty('allowDebugKey')
++                && certificate.subjectX500Principal.name.contains('CN=Android Debug')) {
+             throw new GradleException('Release signing requires a dedicated release key, not the Android debug key.')
+         }
+     }
+@@ -1491,7 +1493,7 @@ abstract class VerifyInstallPermission extends DefaultTask {
+             it.'@android:name'.text() == 'com.limelight.computers.WakeRelayService'
+         }
+         def entries = [
+-            connectedDevice: permissions.any { it.'@android:name'.text() == 'android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE' },
++            // NordJar declares the connectedDevice permission in every build, for its car link.
+             boot: permissions.any { it.'@android:name'.text() == 'android.permission.RECEIVE_BOOT_COMPLETED' },
+             service: service.size() > 0,
+             receiver: parsed.application.receiver.any { it.'@android:name'.text() == 'com.limelight.computers.WakeRelayBootReceiver' }
+@@ -1553,3 +1555,6 @@ dependencies {
+ 
+     coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
+ }
++
++// NordJar: the application id and the version.
++apply from: 'nordjar.gradle'

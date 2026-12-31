@@ -1,0 +1,14 @@
+diff --git a/app/src/main/java/com/limelight/nvstream/NvConnectionPreflight.java b/app/src/main/java/com/limelight/nvstream/NvConnectionPreflight.java
+index e9f0540..013deda 100644
+--- a/app/src/main/java/com/limelight/nvstream/NvConnectionPreflight.java
++++ b/app/src/main/java/com/limelight/nvstream/NvConnectionPreflight.java
+@@ -719,7 +719,8 @@ final class NvConnectionPreflight {
+                     } else if (!conn.micEnabled && NvConnectionAudio.hasMicrophonePermission(appContext)) {
+                         LimeLog.info("Microphone: off; Android's permission is granted");
+                     }
+-                    MoonBridge.setNetworkGracePeriodMs(NetworkGrace.nativeMilliseconds(hintPrefs.networkGraceSeconds));
++                    MoonBridge.setNetworkGracePeriodMs(NetworkGrace.nativeMilliseconds(
++                            net.ihuprobe.stream.car.CarGrace.or(hintPrefs.networkGraceSeconds)));   // a car stream
+                     MoonBridge.requestPacked444(context.streamConfig.isPacked444());
+                     MoonBridge.requestHdrFormat(videoDecoderRenderer.hdrFormatRequest(context.hdrFormat));
+                     MoonBridge.requestVideoFec((context.fecChoice != null ? context.fecChoice : FecChoice.HOST).summaryPercentage());

@@ -1,0 +1,16 @@
+diff --git a/app/src/main/java/com/limelight/console/ReplaceRunningPrompt.java b/app/src/main/java/com/limelight/console/ReplaceRunningPrompt.java
+index b6c1787..45315ca 100644
+--- a/app/src/main/java/com/limelight/console/ReplaceRunningPrompt.java
++++ b/app/src/main/java/com/limelight/console/ReplaceRunningPrompt.java
+@@ -39,7 +39,10 @@ final class ReplaceRunningPrompt {
+     /** The prompt for {@code plan}, acting on what the PC runs when it is answered. {@code activity} is the screen's own. */
+     static AlertDialog ask(Activity activity, PlayPlan plan, GameDetailModel page, NvApp app, Screen screen) {
+         ReplaceRunningPrompt prompt = new ReplaceRunningPrompt(activity, plan, page, app, screen);
+-        return build(activity, plan.runningTitle, page.title, plan.canResume ? prompt::resume : null, prompt::replace);
++        // NordJar: with a car, the person may have answered this before
++        return com.limelight.preferences.CarSettingRules.answeredOtherGame(activity,
++                build(activity, plan.runningTitle, page.title, plan.canResume ? prompt::resume : null, prompt::replace),
++                page.playingElsewhere || page.runsForOtherDevice);
+     }
+ 
+     private final Activity activity;

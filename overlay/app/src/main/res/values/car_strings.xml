@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_title">Car</string>
+    <string name="car_name">Car</string>
+    <string name="car_off">Off</string>
+    <string name="car_waiting">Waiting for the car</string>
+    <string name="car_connected">Connected, %1$d×%2$d, %3$d pictures/s</string>
+    <string name="car_port_taken">Port 47800 is taken by another app. Stop that app. NordJar tries again by itself.</string>
+    <string name="car_waiting_notification">Car link is on</string>
+    <string name="car_stop">Stop</string>
+    <string name="car_ask_title">Allow the car?</string>
+    <string name="car_ask_text">\"%1$s\" wants to show the picture of this app.</string>
+    <string name="car_allow">Allow</string>
+    <string name="car_deny">Do not allow</string>
+    <string name="car_connected_notification">Car connected, %1$d×%2$d</string>
+    <string name="car_connecting_again">Connecting again</string>
+    <string name="car_touchpad">The picture is in the car. This screen is the touchpad.</string>
+    <string name="car_button_pad">Controller</string>
+    <string name="car_button_keyboard">Keyboard</string>
+    <string name="car_button_menu">Menu</string>
+    <string name="car_link">Car link</string>
+    <string name="car_on">On</string>
+    <string name="car_group_picture">Picture</string>
+    <string name="car_resolution">Resolution</string>
+    <string name="car_fps">Pictures a second</string>
+    <string name="car_per_second">pictures/s</string>
+    <string name="car_bitrate">Bitrate</string>
+    <string name="car_fit">Fit</string>
+    <string name="car_path">Way of the picture</string>
+    <string name="car_auto_now">Automatic: %1$s</string>
+    <string name="car_shows_up_to">the car shows up to %1$d pictures/s</string>
+    <string name="car_showed_less">The car showed only %1$d pictures/s at this size.</string>
+    <string name="car_group_sound">Sound</string>
+    <string name="car_sound_where">Where</string>
+    <string name="car_channels">Channels</string>
+    <string name="car_mixes_down">The car plays 2 channels and mixes the others down.</string>
+    <string name="car_dolby">Dolby Digital</string>
+    <string name="car_dolby_no_car">The car does not accept Dolby Digital. The sound goes uncompressed (PCM).</string>
+    <string name="car_dolby_no_link">The car accepts it, but the link sends only uncompressed sound (PCM).</string>
+    <string name="car_delay">Sound delay</string>
+    <string name="car_hush">Silence while navigation speaks</string>
+    <string name="car_hush_note">The game is silent while the navigation of Android Auto+ speaks.</string>
+    <string name="car_group_numbers">Statistics</string>
+    <string name="car_numbers_where">Where</string>
+    <string name="car_group_car">Car</string>
+    <string name="car_driving">While driving</string>
+    <string name="car_driving_note">The picture stays while the car moves.</string>
+    <string name="car_driving_ask_title">Picture while driving?</string>
+    <string name="car_driving_ask">The driver must not watch or play while the car moves. It can cause a crash and injure or kill people. Switch this on only for a passenger.</string>
+    <string name="car_driving_ask_yes">Switch on</string>
+    <string name="car_touch">Touch on the car screen</string>
+    <string name="car_forget">Forget a car</string>
+    <string name="car_forget_none">No car is allowed yet.</string>
+    <string name="car_forget_count">Allowed cars: %1$d</string>
+    <string name="car_test">Test picture and sound</string>
+    <string name="car_test_stop">Stop the test</string>
+    <string name="car_app_version">Car app: %1$s</string>
+    <string name="car_plays">%1$d pictures/s · sound: %2$s · picture: %3$s</string>
+    <string name="car_card_open">Settings of the car</string>
+    <string name="car_numbers_computer">Game and computer\n  picture time %1$s ms</string>
+    <string name="car_numbers_link">Stream and network\n  round trip %1$s ms · %2$d pictures/s · %3$s Mbit/s · waits %4$d ms · not sent %5$d%6$s</string>
+    <string name="car_numbers_lost">lost %1$d</string>
+    <string name="car_numbers_car">Car display\n  shown %1$s of %2$s · skipped %3$s · decoder %4$s ms · round trip %5$s ms · %6$s</string>
+    <string name="car_numbers_sound">Sound\n  %1$s · waits %2$s ms · gaps %3$s</string>
+    <string name="car_numbers_delay">Estimated delay: %1$d ms</string>
+    <string name="car_unavailable">The car screen cannot do this.</string>
+    <string name="car_set_in_car">Set on the screen “Car”.</string>
+    <string name="car_numbers_phone">On the phone</string>
+    <string name="car_numbers_in_car">In the car</string>
+    <string name="car_numbers_none">Nothing</string>
+    <string name="car_numbers_example">The car shows, for example:</string>
+    <string name="car_metrics">Metrics in the log of the car</string>
+    <string name="car_metrics_note">Only numbers, no names or addresses. They are written into the log of the car app, and a remote logger in the car sends them if there is one.</string>
+    <string name="car_codec">Codec</string>
+    <string name="car_codec_auto">Automatic</string>
+    <string name="car_codec_direct">The car decodes only H.264. There is no second encode, so the delay is the shortest.</string>
+    <string name="car_codec_note">From the computer to the phone. H.265 and AV1 save mobile data. The phone encodes again, which adds delay.</string>
+    <string name="car_codec_no_decoder">This phone has no hardware decoder for %1$s.</string>
+    <string name="car_data">%1$s Mbit/s is about %2$s GB an hour</string>
+    <string name="car_dev_group">For developers</string>
+    <string name="car_dev_log">Live log</string>
+    <string name="car_dev_log_note">The app and the car send their logs to your own server: only numbers and states, no pictures, no names of computers.</string>
+    <string name="car_dev_server">Log server</string>
+    <string name="car_dev_server_example">for example logs.example.com</string>
+    <string name="car_dev_token">Token</string>
+    <string name="car_dev_token_set">entered</string>
+    <string name="car_dev_token_none">none</string>
+    <string name="car_dev_token_delete">Delete</string>
+    <string name="car_dev_check">Check the connection</string>
+    <string name="car_dev_checking">Checking…</string>
+    <string name="car_ask_group">Questions and confirmations</string>
+    <string name="car_ask_nothing">No questions</string>
+    <string name="car_ask_partly">Partly</string>
+    <string name="car_ask_nothing_note">It does not change the questions after which something is lost.</string>
+    <string name="car_if_unknown">When the car does not say whether it stands</string>
+    <string name="car_if_unknown_driving">Not used: with “While driving” the car asks nothing.</string>
+    <string name="car_after_crash">After a failed start in the car</string>
+    <string name="car_new_car">New car</string>
+    <string name="car_new_car_note">Then each device in the hotspot of this phone, or on its USB cable, can show the picture and control the computer.</string>
+    <string name="car_q_other">Another game runs on the computer</string>
+    <string name="car_q_elsewhere">The game plays on another device</string>
+    <string name="car_q_disconnect">Disconnect the stream</string>
+    <string name="car_q_close">Close the game on the computer</string>
+    <string name="car_q_rumble">Vibration of a wired Xbox controller</string>
+    <string name="car_ask_system">These questions apply while the car is connected. The questions of Android and the PIN of the computer cannot be skipped.</string>
+    <string-array name="car_fit_names">
+        <item>Whole picture</item>
+        <item>Cut a little</item>
+        <item>Fill</item>
+        <item>Stretch</item>
+    </string-array>
+    <string-array name="car_path_names">
+        <item>Direct</item>
+        <item>Through the phone</item>
+    </string-array>
+    <string-array name="car_sound_names">
+        <item>Car</item>
+        <item>Phone or Bluetooth</item>
+    </string-array>
+    <string-array name="car_delay_names">
+        <item>40 ms</item>
+        <item>60 ms</item>
+        <item>100 ms</item>
+        <item>200 ms</item>
+    </string-array>
+    <string-array name="car_numbers_names">
+        <item>Automatic</item>
+        <item>Phone</item>
+        <item>Car</item>
+        <item>Phone and car</item>
+        <item>Off</item>
+        <item>Split: game and display in the car, stream on the phone</item>
+    </string-array>
+    <string-array name="car_touch_names">
+        <item>Touch</item>
+        <item>Mouse</item>
+        <item>Off</item>
+    </string-array>
+    <string-array name="car_sound_states">
+        <item>idle</item>
+        <item>asks</item>
+        <item>plays</item>
+        <item>refused</item>
+        <item>another source has it</item>
+        <item>silent for navigation</item>
+    </string-array>
+    <string-array name="car_picture_states">
+        <item>off</item>
+        <item>on</item>
+        <item>away while driving</item>
+        <item>covered by the car</item>
+    </string-array>
+    <string name="car_video_output">The car is “Volvo Sensus”. Set its picture and sound on the screen “Car”.</string>
+    <string name="car_overlay_elsewhere">With the car, the numbers are set on the screen “Car”.</string>
+    <string name="car_phone_picture_only">The picture goes straight to the car, so this setting of the phone does nothing.</string>
+    <string name="car_phone_sound_only">The sound plays in the car, so this setting of the phone does nothing.</string>
+    <string-array name="car_group_names">
+        <item>Game and computer</item>
+        <item>Stream and network</item>
+        <item>Car display</item>
+        <item>Sound</item>
+        <item>Estimated delay</item>
+    </string-array>
+    <string-array name="car_ask_nothing_names">
+        <item>Ask nothing</item>
+        <item>Ask everything</item>
+    </string-array>
+    <string-array name="car_if_unknown_names">
+        <item>Ask in the car</item>
+        <item>Do not ask, the car stands</item>
+    </string-array>
+    <string-array name="car_after_crash_names">
+        <item>Ask</item>
+        <item>Start without a question</item>
+    </string-array>
+    <string-array name="car_new_car_names">
+        <item>Ask</item>
+        <item>Accept over the USB cable without a question</item>
+        <item>Accept over USB or the hotspot of this phone</item>
+    </string-array>
+    <string-array name="car_q_other_names">
+        <item>Ask</item>
+        <item>Close it and start the new one (unsaved progress is lost)</item>
+    </string-array>
+    <string-array name="car_q_elsewhere_names">
+        <item>Ask</item>
+        <item>Join the game</item>
+    </string-array>
+    <string-array name="car_q_disconnect_names">
+        <item>Ask</item>
+        <item>Disconnect without a question</item>
+    </string-array>
+    <string-array name="car_q_close_names">
+        <item>Ask</item>
+        <item>Close without a question (unsaved progress is lost)</item>
+    </string-array>
+    <string-array name="car_q_rumble_names">
+        <item>Ask</item>
+        <item>Do not ask, leave it as it is</item>
+    </string-array>
+    <string name="car_entry_summary">Picture, sound, numbers, driving, questions, live log</string>
+</resources>

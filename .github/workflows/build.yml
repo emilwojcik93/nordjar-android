@@ -1,0 +1,92 @@
+# Builds the app and runs its tests. It has no secret: the APK gets a key that the run makes itself, so it does not
+# update an installed NordJar. release.yml calls this workflow and signs the APK.
+name: build
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_call:
+    inputs:
+      nightjar_tag:
+        description: "Move the patches to this release of Nightjar before the build (nightjar.yml)"
+        type: string
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The tag is the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: grep -qx "version=${GITHUB_REF_NAME#v}" build.sh
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Patches on the new Nightjar
+        if: inputs.nightjar_tag
+        env:
+          TAG: ${{ inputs.nightjar_tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: ci/update.sh -d "$RUNNER_TEMP/moved" "$TAG"
+      # Before the code of Nightjar runs, so that it cannot change what nightjar.yml commits.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.nightjar_tag
+        with:
+          name: nightjar-source
+          path: |
+            ci/nightjar.version
+            patches/*.patch
+          if-no-files-found: error
+          retention-days: 14
+      - name: Tests
+        shell: bash
+        run: |
+          { sh tests/update.sh && sh tests/run.sh && sh tests/run-ui.sh && sh tests/run-log.sh; } 2>&1 | tee -a "$RUNNER_TEMP/test.log"
+      # Rust, the compiled Rust crates of others and the Gradle downloads.
+      # A release (tag) is built without a cache. A run with a new Nightjar does not write the cache: that code must not reach a later build through it.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !inputs.nightjar_tag && !startsWith(github.ref, 'refs/tags/') }}
+        with:
+          path: |
+            ~/.cache/ihu-build/android/rustup
+            ~/.cache/ihu-build/android/cargo
+            ~/.cache/ihu-build/android/gradle/caches/modules-2
+            ~/.cache/ihu-build/android/gradle/wrapper
+          key: tools-${{ hashFiles('ci/tools.sh', 'ci/nightjar.version') }}
+      - name: Tools
+        run: ci/tools.sh >> "$GITHUB_ENV"
+      - name: Source of Nightjar
+        run: ci/nightjar.sh nightjar
+      - name: Build
+        shell: bash
+        run: sh build.sh "$PWD/nightjar" 2>&1 | tee -a "$RUNNER_TEMP/test.log"
+      - name: Tests inside the app
+        shell: bash
+        run: tests/app.sh "$PWD/nightjar" 2>&1 | tee -a "$RUNNER_TEMP/test.log"
+      # nightjar.yml puts these lines into its issue.
+      - name: Which test failed
+        if: failure() && inputs.nightjar_tag
+        shell: bash
+        run: |
+          grep -E '^FAIL|[A-Za-z]+Test > .* FAILED|: error:|What went wrong' "$RUNNER_TEMP/test.log" | head -n 40 > "$RUNNER_TEMP/failed.txt" || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure() && inputs.nightjar_tag
+        with:
+          name: nightjar-failed
+          path: ${{ runner.temp }}/failed.txt
+          if-no-files-found: ignore
+          retention-days: 14
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nordjar-android
+          path: |
+            dist/*.apk
+            dist/*-symbols.zip
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,13 @@
+diff --git a/app/src/main/res/layout/activity_console_home.xml b/app/src/main/res/layout/activity_console_home.xml
+index 06c55b0..38b6f5b 100644
+--- a/app/src/main/res/layout/activity_console_home.xml
++++ b/app/src/main/res/layout/activity_console_home.xml
+@@ -33,4 +33,8 @@
+     <com.limelight.ui.GlassButton android:id="@+id/home_pairing_banner"
+         style="@style/Widget.Nightjar.Glass.Control" android:layout_width="wrap_content" android:layout_height="wrap_content"
+         android:maxLines="1" android:ellipsize="end" android:visibility="gone" app:icon="@drawable/ic_add" />
++    <!-- NordJar -->
++    <net.ihuprobe.stream.car.CarCard android:layout_width="280dp" android:layout_height="wrap_content"
++        android:id="@id/car_card_home"
++        android:layout_gravity="bottom|end" android:layout_marginEnd="16dp" android:layout_marginBottom="104dp" />
+ </com.limelight.ui.ShellFrame>

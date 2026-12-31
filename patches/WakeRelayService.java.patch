@@ -1,0 +1,13 @@
+diff --git a/app/src/main/java/com/limelight/computers/WakeRelayService.java b/app/src/main/java/com/limelight/computers/WakeRelayService.java
+index a894203..e242bb1 100644
+--- a/app/src/main/java/com/limelight/computers/WakeRelayService.java
++++ b/app/src/main/java/com/limelight/computers/WakeRelayService.java
+@@ -280,7 +280,7 @@ public final class WakeRelayService extends Service {
+     }
+ 
+     private static String deviceName() {
+-        return Build.MODEL != null && !Build.MODEL.isEmpty() ? Build.MODEL : "Nightjar";
++        return net.ihuprobe.stream.car.Install.clientName(); // NordJar
+     }
+ 
+     private boolean enterForeground() {

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="car_state_connecting">Connecting to the computer</string>
+    <string name="car_size_was_refused">the car refused this size</string>
+    <string name="car_state_failed">Could not connect to the computer</string>
+    <string name="car_state_error">Could not connect to the computer (error %1$d)</string>
+    <string name="car_state_no_size">The car cannot show any size of the picture</string>
+    <string name="car_state_test">Test of picture and sound</string>
+    <string name="car_size_refused">The car cannot show %1$s. Starting again with %2$s.</string>
+</resources>

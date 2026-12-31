@@ -1,0 +1,21 @@
+diff --git a/app/src/main/java/com/limelight/binding/video/MediaCodecDecoderRenderer.java b/app/src/main/java/com/limelight/binding/video/MediaCodecDecoderRenderer.java
+index 012fb7b..8d739ca 100644
+--- a/app/src/main/java/com/limelight/binding/video/MediaCodecDecoderRenderer.java
++++ b/app/src/main/java/com/limelight/binding/video/MediaCodecDecoderRenderer.java
+@@ -509,6 +509,16 @@ public class MediaCodecDecoderRenderer extends VideoDecoderRenderer implements C
+                 MoonBridge.COLOR_RANGE_FULL : MoonBridge.COLOR_RANGE_LIMITED;
+     }
+     public int getActiveVideoFormat() { return this.videoFormat; }
++    /** NordJar: of the whole stream {lost frames, host time sum in tenths of a ms, frames that told it, decode time sum
++     * in ms, frames received}, or null. */
++    public long[] carCounts() {
++        VideoStats all = globalVideoStats, now = activeWindowVideoStats;
++        if (all == null || now == null) return null;
++        return new long[] {all.framesLost + now.framesLost,
++                all.totalHostProcessingLatency + now.totalHostProcessingLatency,
++                all.framesWithHostProcessingLatency + now.framesWithHostProcessingLatency,
++                all.decoderTimeMs + now.decoderTimeMs, all.totalFramesReceived + now.totalFramesReceived};
++    }
+ 
+     static int maxInputSize(int bitrateKbps, int fps, int width, int height) { return NightjarPolicyJni.videoMaxInputSize(bitrateKbps, fps, width, height); }
+     // The input buffer size to ask for when a frame of requiredBytes does not fit: twice the buffer,

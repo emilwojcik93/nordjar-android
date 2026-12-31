@@ -1,0 +1,17 @@
+diff --git a/app/src/main/java/com/limelight/GameOnscreenControls.java b/app/src/main/java/com/limelight/GameOnscreenControls.java
+index ebdd696..54852b0 100644
+--- a/app/src/main/java/com/limelight/GameOnscreenControls.java
++++ b/app/src/main/java/com/limelight/GameOnscreenControls.java
+@@ -26,10 +26,10 @@ final class GameOnscreenControls {
+     // one is here. They also step aside while the game buttons are moved: they lie above those buttons and would
+     // take the drags.
+     boolean onscreenControlsShown() {
+-        return game.prefConfig != null && PadVisibility.shouldShow(
++        return game.prefConfig != null && (CarOutput.padWanted(game) || PadVisibility.shouldShow(
+                 game.prefConfig.onscreenController, game.prefConfig.oscAutoHideOnController, game.physicalControllerConnected,
+                 game.prefConfig.sendControllers, touchControlsWithPad() || controllerBringsLayout(),
+-                ModernController.isAutoHideDesktop(game), PadVisibility.isDesktopSession(game.app)) && !movingGameButtons();
++                ModernController.isAutoHideDesktop(game), PadVisibility.isDesktopSession(game.app))) && !movingGameButtons();
+     }
+ 
+     /** A connected controller has an on-screen layout of its own (#154 / nightjar#282): the player keeps touch beside that pad. */

@@ -1,0 +1,42 @@
+diff --git a/app/src/main/java/com/limelight/GameRecovery.java b/app/src/main/java/com/limelight/GameRecovery.java
+index 1f910d7..79c116c 100644
+--- a/app/src/main/java/com/limelight/GameRecovery.java
++++ b/app/src/main/java/com/limelight/GameRecovery.java
+@@ -151,6 +151,11 @@ final class GameRecovery {
+         return retry;
+     }
+ 
++    /** NordJar: a stream that the PC ended early is started again; it may launch the app, not only resume. */
++    void startAgain(String connectingText) {
++        startReconnect(false, createReconnectIntent(false), false, connectingText);
++    }
++
+     void reconnectStream() {
+         reconnectStream(false, game.outputSwitchPending);
+     }
+@@ -244,6 +249,8 @@ final class GameRecovery {
+         game.spinner = game.streamConnection.showConnecting(connectingText);
+         game.recoveryHandoffInProgress = true;
+         final long stopWait = stopWaitMs;
++        final boolean outputChange = game.outputSwitchPending;
++        CarOutput.next(game, retry, outputChange);
+         new Thread(() -> {
+             if (stopping != null) {
+                 try {
+@@ -254,6 +261,7 @@ final class GameRecovery {
+                     return;
+                 }
+             }
++            CarOutput.settle(game, outputChange);
+             game.runOnUiThread(() -> {
+                 if (game.foreground && generation == game.foregroundGeneration && recovery == recoveryGeneration &&
+                         !game.isFinishing() && !game.isDestroyed()) {
+@@ -840,7 +848,7 @@ final class GameRecovery {
+      */
+     boolean videoStarted() {
+         MediaCodecDecoderRenderer videoRenderer = game.decoderRenderer;
+-        return (videoRenderer != null && videoRenderer.hasReceivedVideo())
++        return (videoRenderer != null && videoRenderer.hasReceivedVideo()) || CarOutput.videoStarted()
+                 || game.getIntent().getBooleanExtra(EXTRA_RECOVERY_VIDEO, false);
+     }
+ 
