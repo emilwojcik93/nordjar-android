@@ -1,5 +1,13 @@
 # Tried
 
+## Version 0.9.3
+
+An Android phone on mobile data, a real Rubylight host and `tests/car.py` as the car over `adb forward`. It was not tried in a car.
+
+- The menu of the stream shows the state of the stream ("30 fps, 40 ms, H.264") while the picture is on the car. The fault of 0.9.2 is gone.
+- The desktop went to the pretend car for 97 seconds at 748x856: no picture lost, none dropped, sound without a gap, 35 to 41 ms to the host, 60 ms at one moment. The desktop did not move, so the host sent 2 pictures a second.
+- The stream went on while another app was in front, and it ended with "Leave".
+
 ## Version 0.9.2
 
 An Android phone on mobile data, a real Rubylight host and `tests/car.py` as the car over `adb forward`. It was not tried in a car.
