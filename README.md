@@ -3,7 +3,7 @@
 
 NordJar is an Android app that streams a game from your computer and shows it on the screen of a car with an IHU 3.0. It is for a person who plays in a parked car, with the phone as the controls.
 
-NordJar is a changed copy of [Nightjar](https://github.com/RamazanKara/nightjar) 8.3.0 (GPL-3.0), modified in 2026 by emilwojcik93. The authors of Nightjar did not make it and do not support it. Do not send them problems with NordJar.
+NordJar is a changed copy of [Nightjar](https://github.com/RamazanKara/nightjar) 8.3.1 (GPL-3.0), modified in 2026 by emilwojcik93. The authors of Nightjar did not make it and do not support it. Do not send them problems with NordJar.
 
 **This is an experiment.** Volvo, YouTube, Jellyfin, Google and the authors of Nightjar, Moonlight and Sunshine have no part in it. It is made for an IHU 3.0. Use it at your own risk.
 
